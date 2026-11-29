@@ -1,0 +1,56 @@
+/* Three optional visual directions. The canonical page stays unchanged. */
+
+/* 1 — Checkout-first: a confident dark product page with the offer leading. */
+.marriage-design-1 body{background:#f3f6fb}
+.marriage-design-1 .site-header{background:#071936;color:#fff;border-bottom:0}
+.marriage-design-1 .site-header a,.marriage-design-1 .site-header button{color:#fff}
+.marriage-design-1 .flow-page{max-width:none;padding:0 0 120px}
+.marriage-design-1 .flow-hero{max-width:none;min-height:640px;padding:55px max(28px,calc((100vw - 1180px)/2));grid-template-columns:1fr 1fr;background:radial-gradient(circle at 18% 15%,#244f8c 0,transparent 30%),linear-gradient(135deg,#071936,#0b2e61);color:#fff}
+.marriage-design-1 .flow-hero h1{color:#fff;font-size:clamp(48px,5.2vw,74px)}
+.marriage-design-1 .flow-hero .kicker,.marriage-design-1 .flow-hero .hero-subtitle{color:#90c2ff!important}
+.marriage-design-1 .marriage-visual{background:linear-gradient(145deg,#f6faff,#dbeafe);border:8px solid rgba(255,255,255,.12);box-shadow:0 35px 80px rgba(0,0,0,.28)}
+.marriage-design-1 .hero-offer{background:#fff;color:#071936;border:0;padding:18px 22px;box-shadow:0 16px 45px rgba(0,0,0,.18)}
+.marriage-design-1 .hero-price strong{color:#071936}
+.marriage-design-1 .mode-choice{max-width:none}
+.marriage-design-1 .mode-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.23);color:#fff;box-shadow:none}
+.marriage-design-1 .mode-card small{color:#b8c8de}.marriage-design-1 .mode-card.active{background:#ff8f55;border-color:#ff8f55;color:#071936}.marriage-design-1 .mode-card.active small{color:#3e4c5e}
+.marriage-design-1 .journey,.marriage-design-1 .full-route,.marriage-design-1 .single-route,.marriage-design-1 .checkout-panel,.marriage-design-1 .success-panel{max-width:1180px;margin-left:auto;margin-right:auto}
+.marriage-design-1 .journey{margin-top:-31px;z-index:3}.marriage-design-1 .journey-step{box-shadow:0 16px 35px rgba(7,25,54,.12)}
+.marriage-design-1 .full-route,.marriage-design-1 .single-route{margin-top:22px}
+.marriage-design-1 .price-cta{background:#071936;color:#fff;border:0}.marriage-design-1 .price-cta small,.marriage-design-1 .price-cta span,.marriage-design-1 .price-cta strong{color:#fff!important}.marriage-design-1 .price-cta button{background:#ff8f55;color:#071936}
+
+/* 2 — Guided journey: warm, calm and human; steps feel like a clear concierge process. */
+.marriage-design-2{--teal:#8f4d2d;--teal-dark:#3e271d;--teal-soft:#fff6ed;--aqua:#f7e3cf;--amber:#f2b85b;--fn:#33251f;--muted:#74665f;--fl:#eadfd5}
+.marriage-design-2 body{background:#fbf7f1}
+.marriage-design-2 .site-header{background:rgba(255,252,247,.96);border-bottom:1px solid #eadfd5}
+.marriage-design-2 .flow-page{max-width:1240px}
+.marriage-design-2 .flow-hero{grid-template-columns:.82fr 1.18fr;gap:66px;padding:44px 0 55px}
+.marriage-design-2 .marriage-visual{order:2;background:linear-gradient(145deg,#f7e3cf,#fffdf9);border-color:#ead5c2;box-shadow:none}
+.marriage-design-2 .hero-content{order:1}.marriage-design-2 .flow-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-1.8px;color:#33251f}
+.marriage-design-2 .flow-hero .hero-subtitle{color:#8f4d2d!important;font-weight:500}
+.marriage-design-2 .hero-offer{background:#fff;border-color:#eadfd5;border-radius:8px}.marriage-design-2 .hero-price strong{color:#8f4d2d}
+.marriage-design-2 .mode-card{border-radius:8px;box-shadow:none}.marriage-design-2 .mode-card.active{background:#8f4d2d;border-color:#8f4d2d;box-shadow:none}.marriage-design-2 .recommended{background:#f2b85b;color:#33251f}
+.marriage-design-2 .journey{background:#fff;border:1px solid #eadfd5;border-radius:18px;padding:24px;margin-bottom:28px}.marriage-design-2 .journey-line{background:#d8b99c;top:49px}.marriage-design-2 .journey-step{border:0;box-shadow:none;background:transparent}.marriage-design-2 .journey-step>span{background:#8f4d2d}.marriage-design-2 .journey-step.active{background:#fff6ed}
+.marriage-design-2 .full-route,.marriage-design-2 .single-route{border-radius:12px;box-shadow:none;border-color:#eadfd5}.marriage-design-2 .full-grid article{border-radius:8px;box-shadow:none;background:#fffdf9}.marriage-design-2 .included-card{border-color:#d6a36d!important;background:#fff8ed!important}
+.marriage-design-2 .price-cta{background:#3e271d;color:#fff;border:0;border-radius:8px}.marriage-design-2 .price-cta strong,.marriage-design-2 .price-cta small,.marriage-design-2 .price-cta span{color:#fff!important}.marriage-design-2 .price-cta button{background:#f2b85b;color:#33251f;border-radius:6px}
+
+/* 3 — Modular builder: bright retail cards, focused on choosing base + add-ons. */
+.marriage-design-3{--teal:#16796f;--teal-dark:#07544e;--teal-soft:#eaf8f4;--aqua:#c9f2e9;--amber:#ffca63;--fn:#102d2a;--muted:#627875;--fl:#d7e7e4}
+.marriage-design-3 body{background:linear-gradient(180deg,#f0fbf8 0,#fff 420px)}
+.marriage-design-3 .site-header{background:#fff;border-bottom:1px solid #e0eeeb}
+.marriage-design-3 .flow-hero{grid-template-columns:1fr .9fr;max-width:1120px;margin:auto;padding:46px 0 58px}
+.marriage-design-3 .hero-content{background:#fff;border:1px solid #d7e7e4;border-radius:28px;padding:31px;box-shadow:0 22px 50px rgba(12,82,75,.1)}
+.marriage-design-3 .marriage-visual{order:2;height:420px;background:linear-gradient(145deg,#d9f5ef,#fff3de);box-shadow:none;border:0}.marriage-design-3 .hero-content{order:1}
+.marriage-design-3 .flow-hero h1{font-size:clamp(43px,4.8vw,61px);color:#102d2a}
+.marriage-design-3 .flow-hero .hero-subtitle{color:#16796f!important}.marriage-design-3 .hero-offer{background:#effaf7;border-color:#d2ebe6}.marriage-design-3 .hero-price strong{color:#07544e}
+.marriage-design-3 .mode-card{border-radius:16px}.marriage-design-3 .mode-card.active{background:linear-gradient(135deg,#169487,#07544e);border-color:#07544e}.marriage-design-3 .recommended{background:#ffca63;color:#293b38}
+.marriage-design-3 .journey{gap:9px}.marriage-design-3 .journey-line{display:none}.marriage-design-3 .journey-step{padding:20px 15px 17px;min-height:150px}.marriage-design-3 .journey-step>span{position:static;margin:0 auto 9px;background:#16796f}.marriage-design-3 .journey-step.active{box-shadow:inset 0 0 0 2px #16796f;background:#fff}
+.marriage-design-3 .full-route,.marriage-design-3 .single-route{background:transparent;border:0;box-shadow:none;padding:22px 0}.marriage-design-3 .full-grid{gap:16px}.marriage-design-3 .full-grid article{border:0;box-shadow:0 12px 32px rgba(16,45,42,.09);padding:25px}.marriage-design-3 .included-card{border:2px solid #16796f!important;background:#fff!important;transform:translateY(-8px)}
+.marriage-design-3 .price-cta{background:#102d2a;color:#fff;border:0;border-radius:22px}.marriage-design-3 .price-cta strong,.marriage-design-3 .price-cta small,.marriage-design-3 .price-cta span{color:#fff!important}.marriage-design-3 .price-cta button{background:#ffca63;color:#102d2a}
+
+@media(max-width:850px){
+ .marriage-design-1 .flow-hero{padding:18px 10px 35px;min-height:0}.marriage-design-1 .journey{margin:12px 10px}.marriage-design-1 .full-route,.marriage-design-1 .single-route{margin-left:10px;margin-right:10px}
+ .marriage-design-2 .flow-hero,.marriage-design-3 .flow-hero{padding:16px 2px 25px}.marriage-design-2 .marriage-visual,.marriage-design-3 .marriage-visual{order:0}.marriage-design-2 .hero-content,.marriage-design-3 .hero-content{order:1}
+ .marriage-design-2 .journey{padding:9px;margin:10px 0}.marriage-design-2 .journey-line{top:30px}
+ .marriage-design-3 .hero-content{padding:17px 12px;border-radius:20px}.marriage-design-3 .journey-step{min-height:68px;padding:10px 58px 10px 40px}.marriage-design-3 .journey-step>span{position:absolute;margin:0}.marriage-design-3 .included-card{transform:none}
+}

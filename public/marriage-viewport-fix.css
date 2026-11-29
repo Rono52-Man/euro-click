@@ -1,0 +1,94 @@
+/* Authoritative desktop page composition. This stylesheet is intentionally loaded last. */
+@media (min-width: 761px) {
+  html {
+    min-height: 100% !important;
+    background: #eef8fc !important;
+  }
+
+  body {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .flow-header,
+  .detached-stepper {
+    flex: 0 0 auto;
+  }
+
+  .shell {
+    flex: 1 0 auto;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
+  body[data-stage="1"] .shell {
+    display: flex;
+    align-items: center;
+    width: min(1180px, calc(100% - 48px));
+    padding-top: 24px;
+    padding-bottom: 34px;
+  }
+
+  body[data-stage="1"] .hero-stage {
+    width: 100%;
+  }
+
+  /* Keep the headline, service benefits and offer card as distinct layers. */
+  body[data-stage="1"] .purchase-hero {
+    grid-template-rows: 390px auto auto !important;
+  }
+
+  body[data-stage="1"] .purchase-hero .hero-art {
+    min-height: 390px !important;
+    padding-block: 28px !important;
+  }
+
+  body[data-stage="1"] .purchase-hero .hero-art img {
+    max-height: 340px !important;
+  }
+
+  body[data-stage="1"] .purchase-hero .hero-copy {
+    justify-content: center !important;
+    padding-top: 30px !important;
+    padding-bottom: 28px !important;
+  }
+
+  body[data-stage="1"] .hero-services {
+    width: 100%;
+    margin-top: 4px;
+    padding-top: 18px !important;
+    padding-bottom: 12px;
+  }
+
+  body[data-stage="1"] .hero-services > div {
+    min-height: 82px;
+  }
+
+  body[data-stage="1"] .purchase-strip {
+    margin: 18px 54px 0 !important;
+  }
+
+  .site-footer,
+  body[data-stage="1"] .site-footer,
+  body:not([data-stage="1"]) .site-footer {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 0 !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  body[data-stage="1"] .purchase-hero {
+    grid-template-rows: 370px auto auto !important;
+  }
+
+  body[data-stage="1"] .purchase-hero .hero-art {
+    min-height: 370px !important;
+  }
+
+  body[data-stage="1"] .purchase-strip {
+    margin: 16px 24px 0 !important;
+  }
+}

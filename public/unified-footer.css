@@ -1,0 +1,14 @@
+.ec-site-footer{width:100%;margin:auto 0 0!important;background:linear-gradient(110deg,#041f35,#073f5b);color:#fff;border-radius:30px 30px 0 0;overflow:hidden;font-family:Heebo,Arial,sans-serif;flex:0 0 auto;max-width:none!important}
+.ec-footer-inner{width:min(1180px,calc(100% - 48px));margin:auto;padding:34px 0 24px;display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:32px;direction:rtl}
+.ec-footer-brand,.ec-footer-column,.ec-footer-assurance{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.ec-footer-logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;direction:ltr;font-size:22px;line-height:1}
+.ec-footer-logo-mark{width:22px;height:22px;border:4px solid #ffc329;border-right-color:transparent;border-radius:50%;transform:rotate(-20deg)}
+.ec-footer-logo span:last-child{display:flex;flex-direction:column}.ec-footer-logo small{font-size:7px;letter-spacing:3px;margin-top:6px;text-align:center;color:#fff}
+.ec-footer-brand p{max-width:290px;margin:10px 0 0;color:#c9dbe5;font-size:13px;line-height:1.65}
+.ec-site-footer h3{font-size:16px;margin:0 0 5px;color:#fff}.ec-site-footer a{color:#c9dbe5;text-decoration:none;font-size:13px}.ec-site-footer a:hover{color:#ffd04d}
+.ec-footer-assurance span{font-size:13px;color:#d8e9ef}
+.ec-footer-bottom{width:min(1180px,calc(100% - 48px));margin:auto;padding:14px 0 20px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:20px;color:#9fbdca;font-size:11px;direction:rtl}
+.ec-footer-bottom div{display:flex;gap:22px}.ec-footer-bottom a{font-size:11px}
+body.ec-unified-footer-page{min-height:100vh;display:flex;flex-direction:column;background:#eef8fc}
+body.ec-unified-footer-page>main,body.ec-unified-footer-page>#app,body.ec-unified-footer-page>#checkoutApp{flex:1 0 auto}
+@media(max-width:760px){.ec-site-footer{border-radius:22px 22px 0 0}.ec-footer-inner{width:calc(100% - 32px);padding:28px 0 20px;grid-template-columns:1fr 1fr;gap:24px 18px}.ec-footer-brand{grid-column:1/-1}.ec-footer-brand p{font-size:12px;margin-top:6px;max-width:none}.ec-footer-column,.ec-footer-assurance{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;gap:7px}.ec-site-footer h3{font-size:14px;margin-bottom:2px}.ec-site-footer a,.ec-footer-assurance span{font-size:11px;line-height:1.4}.ec-footer-bottom{width:calc(100% - 32px);padding:13px 0 20px;display:block;text-align:center;font-size:10px}.ec-footer-bottom div{justify-content:center;gap:14px;margin-top:10px}.ec-footer-bottom a{font-size:10px}body:has(.mobile-buy-bar) .ec-footer-bottom{padding-bottom:88px}}

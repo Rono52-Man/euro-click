@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>אפוסטיל לתעודת נישואין | Euro Click Portugal</title>
+    <meta
+      name="description"
+      content="הזמנת אפוסטיל לתעודת נישואין ישראלית לשימוש בפורטוגל, כשירות עצמאי."
+    />
+    <link rel="stylesheet" href="apostille-marriage.css" />
+  <script src="seo.js?v=57" defer></script>
+    <link rel="stylesheet" href="service-extras.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Euro Click Portugal"
+        ><i></i><span>Euro Click<small>PORTUGAL</small></span></a
+      >
+      <nav aria-label="ניווט ראשי">
+        <a href="marriage-booking.html"
+          ><svg><use href="#doc"></use></svg>הגשת הבקשה בפורטוגל</a
+        >
+        <a href="portugal.html"
+          ><svg><use href="#bank"></use></svg>אגרת הרשות הפורטוגלית</a
+        >
+        <a href="#support"
+          ><svg><use href="#headset"></use></svg>ליווי אישי עד פתיחת הבקשה</a
+        >
+      </nav>
+      <span class="price-chip">אפוסטיל מ־ <b data-apostille-base>€69</b></span>
+      <button
+        class="menu-button"
+        aria-label="פתיחת תפריט"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <nav class="steps" aria-label="שלבי הרכישה">
+        <button class="active" data-step-link="1">
+          <i>1</i><span>בחירת שירות</span>
+        </button>
+        <span></span>
+        <button data-step-link="2" disabled>
+          <i>2</i><span>פרטי משלוח</span>
+        </button>
+        <span></span>
+        <button data-step-link="3" disabled>
+          <i>3</i><span>סיכום ותשלום</span>
+        </button>
+      </nav>
+
+      <section class="stage active" data-stage="1">
+        <div class="purchase-layout">
+          <aside class="order-card">
+            <div class="price">
+              <strong data-apostille-base>€69</strong><small>טיפול באפוסטיל לתעודת נישואין</small>
+            </div>
+            <label class="delivery selected">
+              <input
+                type="radio"
+                name="delivery"
+                value="self"
+                data-price="0"
+                checked
+              />
+              <span class="radio"></span>
+              <svg><use href="#box"></use></svg>
+              <b
+                >מסירה עצמית ללא תוספת<small
+                  >מסירת המסמך בתיאום מראש במשרדנו</small
+                ></b
+              >
+            </label>
+            <label class="delivery">
+              <input
+                type="radio"
+                name="delivery"
+                value="courier"
+                data-price="15"
+              />
+              <span class="radio"></span>
+              <svg><use href="#truck"></use></svg>
+              <b
+                >איסוף עם שליח<small>שליח יאסוף את המסמך מהכתובת שתזינו</small
+                ><em data-apostille-courier>+€15</em></b
+              >
+            </label>
+            <button class="primary" data-next>
+              המשך לפרטים <span>←</span>
+            </button>
+            <p class="secure">
+              <svg><use href="#lock"></use></svg>פרטים מאובטחים
+            </p>
+          </aside>
+
+          <article class="product-card">
+            <div class="product-copy">
+              <span class="eyebrow">שירות אפוסטיל בלבד</span>
+              <h1>אפוסטיל לתעודת<br />נישואין</h1>
+              <h2>בדקו שהשירות מתאים לכם</h2>
+              <label class="eligibility">
+                <input type="checkbox" checked />
+                <span
+                  ><svg><use href="#check"></use></svg
+                ></span>
+                <b>יש לי תעודת נישואין ישראלית מקורית</b>
+              </label>
+              <p>
+                לא צריך לרכוש את כל מסלול הרישום. אנחנו מטפלים באימות הרשמי
+                ומחזירים את המסמך מוכן לשימוש בפורטוגל.
+              </p>
+            </div>
+            <div class="product-visual">
+              <img
+                src="assets/apostille-marriage-product-v2.png"
+                alt="תעודת נישואין ישראלית, מעטפת מסמכים וחותמת אפוסטיל"
+              />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="2">
+        <div class="details-card">
+          <div class="details-copy">
+            <span class="eyebrow">שלב 2 מתוך 3</span>
+            <h1>פרטי מסירה ויצירת קשר</h1>
+            <p>נשתמש בפרטים רק לצורך הטיפול בהזמנה ותיאום קבלת המסמך.</p>
+            <div id="apostilleExtras"></div>
+          </div>
+          <form id="detailsForm">
+            <label
+              >שם מלא<input name="name" required autocomplete="name"
+            /></label>
+            <label
+              >טלפון<input
+                name="phone"
+                required
+                autocomplete="tel"
+                inputmode="tel"
+            /></label>
+            <label
+              >דוא״ל<input
+                name="email"
+                required
+                type="email"
+                autocomplete="email"
+            /></label>
+            <label class="address-field" hidden
+              >כתובת לאיסוף<input name="address" autocomplete="street-address"
+            /></label>
+            <div class="form-actions">
+              <button type="button" class="secondary" data-back>חזרה</button
+              ><button type="submit" class="primary">
+                המשך לסיכום <span>←</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="3">
+        <div class="summary-card">
+          <div class="summary-product">
+            <img
+              src="assets/apostille-marriage-product-v2.png"
+              alt="אפוסטיל לתעודת נישואין"
+            />
+            <div>
+              <span class="eyebrow">סיכום הזמנה</span>
+              <h1>אפוסטיל לתעודת נישואין</h1>
+              <p id="deliverySummary">מסירה עצמית ללא תוספת</p>
+            </div>
+          </div>
+          <div id="apostilleExtrasSummary"></div>
+          <div class="summary-breakdown">
+            <div><span>טיפול באפוסטיל לתעודת נישואין</span><b data-apostille-base>€69</b></div>
+            <div>
+              <span id="deliveryLineLabel">מסירה עצמית</span
+              ><b id="deliveryLinePrice">ללא תוספת</b>
+            </div>
+          </div>
+          <div class="summary-price">
+            <span>סה״כ לשירותים עם מחיר קבוע</span><strong id="totalPrice">€69</strong>
+          </div>
+          <button class="primary pay" id="submitOrder">
+            המשך לתשלום <span>←</span>
+          </button>
+          <button class="secondary change" data-back>שינוי הפרטים</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="4">
+        <div class="success-card">
+          <i
+            ><svg><use href="#check"></use></svg
+          ></i>
+          <h1>ההזמנה התקבלה</h1>
+          <p>
+            פרטי ההזמנה נשמרו. נציג יחזור אליכם לאישור הפרטים ולהמשך תשלום
+            מאובטח.
+          </p>
+          <a href="index.html">חזרה לאתר</a>
+        </div>
+      </section>
+
+      <div class="mobile-checkout" aria-label="המשך בתהליך הרכישה">
+        <span><small>סה״כ</small><b id="mobileTotalPrice">€69</b></span>
+        <button type="button" data-next>המשך לפרטים <i>←</i></button>
+      </div>
+    </main>
+
+    <footer id="support">
+      <div class="trust">
+        <span
+          ><svg><use href="#shield"></use></svg><b>רכישה בטוחה</b
+          ><small>תשלום מאובטח</small></span
+        ><span
+          ><svg><use href="#info"></use></svg><b>מידע ועזרה</b
+          ><small>שאלות נפוצות · יצירת קשר</small></span
+        ><span
+          ><svg><use href="#doc"></use></svg><b>שירותים</b
+          ><small>אפוסטיל למסמכים רשמיים</small></span
+        ><span class="footer-brand"
+          ><i></i><b>Euro Click</b><small>PORTUGAL</small></span
+        >
+      </div>
+      <nav class="legal-links" aria-label="מידע משפטי">
+        <a href="privacy.html">מדיניות פרטיות</a
+        ><a href="terms.html">תנאי שימוש</a
+        ><a href="accessibility.html">נגישות</a>
+      </nav>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6M9 16h6" />
+      </symbol>
+      <symbol id="bank" viewBox="0 0 24 24">
+        <path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 20h18M12 2 3 7h18z" />
+      </symbol>
+      <symbol id="headset" viewBox="0 0 24 24">
+        <path
+          d="M4 14v-2a8 8 0 0 1 16 0v2M4 14v4h4v-6H4M20 14v4h-4v-6h4M16 20h-4"
+        />
+      </symbol>
+      <symbol id="box" viewBox="0 0 24 24">
+        <path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10" />
+      </symbol>
+      <symbol id="truck" viewBox="0 0 24 24">
+        <path
+          d="M3 6h11v11H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+        />
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <path d="M6 10h12v11H6zM9 10V7a3 3 0 0 1 6 0v3M12 14v3" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5zM8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 10v7M12 7h.01" />
+      </symbol>
+    </svg>
+    <script src="tracking.js"></script>
+    <script src="/api/catalog-script"></script><script type="module" src="apostille-marriage.js?v=70"></script>
+    <script src="unified-header.js?v=58"></script>
+    <script src="unified-footer.js?v=58"></script>
+  </body>
+</html>

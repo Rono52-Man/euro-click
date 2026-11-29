@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>אישור הזמנה | יורו קליק</title>
+  <link rel="stylesheet" href="/payment-result.css">
+</head>
+<body>
+  <header class="brandbar">
+    <a class="brand" href="/" dir="ltr">Euro <strong>Click</strong></a>
+    <a href="/contact.html">צריכים עזרה?</a>
+  </header>
+  <main>
+    <section class="intro" aria-live="polite">
+      <div class="icon" id="paymentIcon" aria-hidden="true">…</div>
+      <h1 id="paymentTitle">בודקים את התשלום…</h1>
+      <p id="paymentMessage"></p>
+      <button class="primary" id="retryPaymentStatus" hidden>בדיקה חוזרת</button>
+      <a href="/services.html" id="backToServices" hidden>חזרה לשירותי יורו קליק</a>
+    </section>
+    <div class="cards" id="paymentDetails" hidden>
+      <section class="card" aria-labelledby="orderHeading">
+        <h2 id="orderHeading">סיכום ההזמנה</h2>
+        <div class="reference">
+          <div><small>מספר הזמנה</small><bdi id="orderNumber"></bdi></div>
+          <button type="button" id="copyOrder">העתקה</button>
+        </div>
+        <p role="status" id="copyStatus" hidden></p>
+        <ul id="orderItems"></ul>
+        <div class="line"><span>תאריך ההזמנה</span><time id="orderDate"></time></div>
+        <div class="line total"><span id="amountLabel">סכום ששולם</span><strong id="paidAmount" dir="ltr"></strong></div>
+      </section>
+      <section class="card next" aria-labelledby="nextHeading">
+        <h2 id="nextHeading">מה קורה עכשיו?</h2>
+        <p id="nextStep"></p>
+        <div class="actions">
+          <a class="primary" id="trackOrder" href="/track-order.html">מעקב אחר ההזמנה <span aria-hidden="true">←</span></a>
+          <a href="/contact.html">יצירת קשר</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/payment-result.js?v=71"></script>
+</body>
+</html>

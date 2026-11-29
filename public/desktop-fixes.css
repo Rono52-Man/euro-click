@@ -1,0 +1,20 @@
+/* Final desktop normalization. Loaded last so legacy page rules cannot override it. */
+@media (min-width: 851px) {
+  body { min-width: 0; }
+  .site-header {
+    height: 82px !important;
+    padding-inline: max(5vw, calc((100vw - 1200px) / 2)) !important;
+  }
+  .services-section,
+  .featured-product,
+  .process,
+  .trust { width: min(1140px, calc(100% - 48px)) !important; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .service-card { min-width: 0; }
+  .contact-bar {
+    left: auto !important;
+    right: 24px !important;
+    bottom: 22px !important;
+    transform: none !important;
+  }
+}

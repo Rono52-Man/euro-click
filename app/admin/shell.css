@@ -1,0 +1,36 @@
+.admin-shell {
+  color-scheme: light;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6fbfc, #edf7fa);
+  color: #092f46;
+  font-family: Arial, sans-serif;
+}
+.admin.admin-shell { grid-template-columns: 15rem minmax(0, 1fr); }
+.admin.admin-shell > .admin-sidebar {
+  background: #fff;
+  color: #092f46;
+  border: 0;
+  border-inline-end: 1px solid #d5e7ed;
+}
+.admin-sidebar .logo small { color: #076b72; letter-spacing: normal; font-size: .82rem; margin-block-start: .3rem; }
+.admin .admin-sidebar nav { display: flex; margin-block-start: 2rem; }
+.admin .admin-sidebar nav a, .admin .admin-sidebar .admin-signout { color: #17455a; text-decoration: none; }
+.admin .admin-sidebar nav a:hover { background: #eef8fa; }
+.admin .admin-sidebar nav a[aria-current="page"] { color: #075e64; background: #dff3f3; font-weight: 800; }
+.admin-sidebar a:focus-visible { outline: 2px solid #087478; outline-offset: 2px; }
+.admin.admin-shell > main { margin: 0 auto; min-width: 0; }
+.admin-shell .catalog-editor-row, .admin-shell .stripe-settings section { background: #fff; }
+.admin-shell .catalog-editor-row input[type="number"], .admin-shell .detail select, .admin-shell .detail textarea {
+  background: #fff;
+  color: #092f46;
+}
+.admin-shell .tools input { min-width: 0; }
+.admin-shell .row span { min-width: 0; overflow-wrap: anywhere; }
+.admin-denied { padding: 2rem; }
+@media (max-width: 800px) {
+  .admin.admin-shell { grid-template-columns: minmax(0, 1fr); }
+  .admin.admin-shell > .admin-sidebar { border-inline-end: 0; border-block-end: 1px solid #d5e7ed; }
+  .admin .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; margin-block-start: .75rem; }
+  .admin .admin-sidebar .admin-signout { float: none; display: inline-block; margin-block-start: .75rem; }
+  .admin-shell .tools { flex-wrap: wrap; }
+}

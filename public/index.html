@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="יורו קליק — תרגומים, אפוסטיל, איתור מסמכים וייעוץ לתהליכי אזרחות אירופאית."
+    />
+    <title>יורו קליק | כל מה שאירופאי צריך</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="premium-system.css" />
+    <link rel="stylesheet" href="desktop-fixes.css" />
+  <script src="seo.js?v=57" defer></script></head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="יורו קליק, דף הבית">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Euro Click</strong><small>PORTUGAL</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="ניווט ראשי">
+        <a href="#services">השירותים שלנו</a><a href="#process">איך זה עובד?</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="services.html">▤ <span>כל השירותים</span></a>
+        <button class="icon-btn" id="headerHelpButton" type="button">
+          ◉ <span>עזרה בבחירה</span>
+        </button>
+        <button class="menu-btn" aria-label="פתיחת תפריט" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">שירותים ומסמכים לאזרחות אירופאית</p>
+          <h1>כל מה שאירופאי צריך</h1>
+          <p class="hero-copy">תרגומים, אפוסטיל, מסמכים וייעוץ — במקום אחד</p>
+          <form class="search" id="searchForm" role="search">
+            <span aria-hidden="true">⌕</span>
+            <label class="sr-only" for="searchInput">איך אפשר לעזור לך?</label>
+            <input
+              id="searchInput"
+              autocomplete="off"
+              placeholder="איך אפשר לעזור לך?"
+            />
+            <button type="submit">חיפוש</button>
+            <div class="suggestions" id="suggestions" hidden></div>
+          </form>
+          <p class="search-help">
+            כתבו מה אתם צריכים, ונעזור לכם למצוא את השירות המתאים
+          </p>
+          <div class="quick-links" aria-label="חיפושים נפוצים">
+            <button data-query="תרגום מסמך">תרגום מסמך</button>
+            <button data-query="אפוסטיל">אפוסטיל</button>
+            <button data-query="ייעוץ">מאיפה מתחילים?</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="section-heading">
+          <span></span>
+          <h2>השירותים שלנו</h2>
+          <span></span>
+        </div>
+        <div class="filters" role="group" aria-label="סינון לפי מדינה">
+          <button class="active" data-country="all">הכל</button>
+          <button data-country="de">גרמניה <b>🇩🇪</b></button>
+          <button data-country="pt">פורטוגל <b>🇵🇹</b></button>
+          <button data-country="at">אוסטריה <b>🇦🇹</b></button>
+        </div>
+        <div class="cards" id="serviceCards">
+          <article
+            class="service-card product-service"
+            data-countries="pt"
+            data-search="רישום נישואין בפורטוגל תעודת נישואין אפוסטיל תרגום הגשה"
+          >
+            <div class="card-art marriage-art">
+              <span>♡</span><span>♡</span><i>PT</i>
+            </div>
+            <div class="card-body">
+              <p class="tag">מסלול חדש · פורטוגל</p>
+              <h3>רישום נישואין בפורטוגל</h3>
+              <p>טיפול מלא בכל התהליך או בחירה רק בשירותים שחסרים לכם.</p>
+              <a class="card-cta product-link" href="marriage-booking.html"
+                >מתחילים ב־<span data-catalog-price="premium">€299</span> <b>‹</b></a
+              >
+            </div>
+          </article>
+          <article
+            class="service-card product-service"
+            data-countries="pt"
+            data-search="קורא כרטיס אזרח פורטוגלי חכם usb מוצר"
+          >
+            <div class="card-art reader-art">
+              <img
+                src="assets/portugal-reader.png"
+                alt="קורא כרטיס אזרח פורטוגלי"
+              />
+            </div>
+            <div class="card-body">
+              <p class="tag">מוצר לאזרחים פורטוגלים</p>
+              <h3>קורא כרטיס אזרח פורטוגלי</h3>
+              <p>מתחברים לשירותים הדיגיטליים של פורטוגל מהבית.</p>
+              <a
+                class="card-cta product-link"
+                href="product-portugal-reader.html"
+                >החל מ־<span data-catalog-price="reader">€14</span> · לבחירת דגם <b>‹</b></a
+              >
+            </div>
+          </article>
+          <article
+            class="service-card"
+            data-countries="de pt at"
+            data-search="תרגום מסמכים תעודה גרמנית פורטוגלית"
+          >
+            <div class="card-art translation">
+              <span>DE</span><span>PT</span><span>AT</span>
+            </div>
+            <div class="card-body">
+              <p class="tag">השירות הפופולרי</p>
+              <h3>תרגום מסמכים</h3>
+              <p>
+                תרגום מקצועי ומאושר של מסמכים רשמיים לצורכי אזרחות אירופאית.
+              </p>
+              <a class="card-cta product-link" href="services.html"
+                >לפרטים והזמנה <b>‹</b></a
+              >
+            </div>
+          </article>
+          <article
+            class="service-card"
+            data-countries="de pt at"
+            data-search="אפוסטיל חותמת אישור מסמכים"
+          >
+            <div class="card-art apostille">
+              <span class="stamp">✓</span><strong>APOSTILLE</strong>
+            </div>
+            <div class="card-body">
+              <p class="tag">למסמכים רשמיים</p>
+              <h3>טיפול באפוסטיל</h3>
+              <p>הפקת אפוסטיל למסמכים רשמיים לשימוש מול הרשויות באירופה.</p>
+              <a class="card-cta product-link" href="apostille-marriage.html"
+                >לפרטים והזמנה <b>‹</b></a
+              >
+            </div>
+          </article>
+          <article
+            class="service-card"
+            data-countries="de pt at"
+            data-search="איתור מסמכים ארכיון תעודת לידה נישואין"
+          >
+            <div class="card-art archive">
+              <span>⌕</span><i></i><i></i><i></i>
+            </div>
+            <div class="card-body">
+              <p class="tag">גם כשלא יודעים איפה</p>
+              <h3>איתור מסמכים</h3>
+              <p>
+                סיוע באיתור והפקת מסמכים רלוונטיים מרשויות ומארכיונים באירופה.
+              </p>
+              <button class="card-cta" data-service="איתור מסמכים">
+                לפרטים והזמנה <b>‹</b>
+              </button>
+            </div>
+          </article>
+          <article
+            class="service-card"
+            data-countries="de pt at"
+            data-search="ייעוץ אישי הכוונה אזרחות אירופאית מתחילים"
+          >
+            <div class="card-art consult">
+              <span>?</span>
+              <div></div>
+            </div>
+            <div class="card-body">
+              <p class="tag">לא בטוחים מה צריך?</p>
+              <h3>ייעוץ אישי</h3>
+              <p>
+                ליווי והכוונה בתהליך האזרחות האירופאית, מהשלב הראשון ועד להשלמת
+                המסמכים.
+              </p>
+              <button class="card-cta" data-service="ייעוץ אישי">
+                לקבלת הצעה <b>‹</b>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="empty" id="emptyState" hidden>
+          לא מצאנו שירות מדויק. אפשר לדבר איתנו ונכוון אתכם.
+        </p>
+      </section>
+
+      <section class="featured-product">
+        <div class="featured-copy">
+          <p class="eyebrow">חדש ביורו קליק · פורטוגל</p>
+          <h2>קורא כרטיס אזרח פורטוגלי</h2>
+          <p>
+            גישה נוחה לשירותי הממשלה הדיגיטליים של פורטוגל, עם חיבור USB פשוט,
+            משלוח מהיר מישראל ותמיכה בעברית.
+          </p>
+          <div class="featured-actions">
+            <a href="product-portugal-reader.html">לבחירת הדגם</a
+            ><a class="text-link" href="portugal.html">לכל השירותים בפורטוגל</a>
+          </div>
+        </div>
+        <div class="featured-image">
+          <img
+            src="assets/portugal-reader.png"
+            alt="קורא כרטיס חכם בחיבור USB"
+          /><span>החל מ־<span data-catalog-price="reader">€14</span></span>
+        </div>
+      </section>
+
+      <section class="process" id="process">
+        <div class="process-card">
+          <span>1</span>
+          <div>
+            <h3>בוחרים שירות</h3>
+            <p>לפי המשימה או מדינת היעד</p>
+          </div>
+        </div>
+        <div class="process-card">
+          <span>2</span>
+          <div>
+            <h3>מוסרים פרטים</h3>
+            <p>בלי העלאת מסמכים בשלב הראשון</p>
+          </div>
+        </div>
+        <div class="process-card">
+          <span>3</span>
+          <div>
+            <h3>מקבלים עדכון</h3>
+            <p>נציג מאשר את השירות וממשיך אתכם</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust">
+        <div>
+          <p>לא בטוחים מאיפה להתחיל?</p>
+          <h2>ספרו לנו מה המטרה שלכם</h2>
+        </div>
+        <button id="helpButton">עזרו לי לבחור שירות</button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand">
+        <span class="brand-mark"><i></i><i></i><i></i></span
+        ><span><strong>Euro Click</strong><small>PORTUGAL</small></span>
+      </div>
+      <p>שירותים ומסמכים לתהליכי אזרחות אירופאית</p>
+      <nav class="footer-legal" aria-label="מידע משפטי">
+        <a href="privacy.html">מדיניות פרטיות</a
+        ><a href="terms.html">תנאי שימוש</a
+        ><a href="accessibility.html">נגישות</a>
+      </nav>
+    </footer>
+    <button class="contact-bar" id="contactButton">
+      ☎ מעדיפים לדבר? אנחנו כאן
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="serviceModal" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="modal-close" aria-label="סגירה">×</button>
+        <p class="eyebrow">יורו קליק</p>
+        <h2 id="modalTitle">נשמח לעזור</h2>
+        <p id="modalText">השאירו פרטים ונציג יחזור אליכם.</p>
+        <form id="leadForm">
+          <label>שם מלא<input required name="name" /></label
+          ><label>טלפון<input required name="phone" inputmode="tel" /></label
+          ><button type="submit">שלחו לי פרטים</button>
+        </form>
+      </div>
+    </div>
+    <script src="tracking.js"></script>
+    <script src="app.js"></script>
+    <script src="unified-header.js?v=58"></script>
+    <script src="unified-footer.js?v=58"></script>
+  <script src="/api/catalog-script"></script>
+    <script src="catalog-display.js"></script>
+  </body>
+</html>

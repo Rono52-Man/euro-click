@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>שירותים ומוצרים לפורטוגל | יורו קליק</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="premium-system.css" />
+  <script src="seo.js?v=57" defer></script></head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark"><i></i><i></i><i></i></span
+        ><span><strong>יורו קליק</strong><small>EURO CLICK</small></span></a
+      >
+      <nav class="desktop-nav">
+        <a href="index.html#services">השירותים שלנו</a
+        ><a href="marriage-booking.html">רישום נישואין</a
+        ><a href="product-portugal-reader.html">קורא כרטיס חכם</a>
+      </nav>
+    </header>
+    <main class="country-page">
+      <section class="country-hero">
+        <p class="eyebrow">יורו קליק · פורטוגל 🇵🇹</p>
+        <h1>כל מה שצריך לתהליך הפורטוגלי</h1>
+        <p>מסמכים, שירותים ומוצרים דיגיטליים — במקום אחד.</p>
+      </section>
+      <section class="country-grid">
+        <a
+          class="country-product featured-country marriage-feature"
+          href="marriage-booking.html"
+          ><div class="marriage-visual"><b>♡</b><b>♡</b><span>🇵🇹</span></div>
+          <div>
+            <span>מסלול מודולרי חדש</span>
+            <h2>רישום נישואין בפורטוגל</h2>
+            <p>מתחילים במסלול הפרימיום ומוסיפים רק את השירותים שחסרים לכם.</p>
+            <b>לבניית המסלול שלכם ‹</b>
+          </div></a
+        >
+        <a
+          class="country-product featured-country"
+          href="product-portugal-reader.html"
+          ><img
+            src="assets/portugal-reader.png"
+            alt="קורא כרטיס אזרח פורטוגלי"
+          />
+          <div>
+            <span>מוצר דיגיטלי</span>
+            <h2>קורא כרטיס אזרח פורטוגלי</h2>
+            <p>מתחברים לשירותים הדיגיטליים של פורטוגל מהבית.</p>
+            <b>החל מ־<span data-catalog-price="reader">€14</span> · לבחירת דגם ‹</b>
+          </div></a
+        >
+        <a class="country-service" href="services.html"
+          ><span>כל השירותים</span>
+          <h2>שירותים לרישום נישואין</h2>
+          <p>תרגומים, מסמכים, אפוסטיל ואימות — כל שירות גם בנפרד.</p></a
+        ><a class="country-service" href="apostille-marriage.html"
+          ><span>אימות</span>
+          <h2>טיפול באפוסטיל</h2>
+          <p>הפקת אישורי אפוסטיל למסמכים לשימוש בפורטוגל.</p></a
+        ><a class="country-service" href="marriage-translation.html"
+          ><span>תרגום</span>
+          <h2>תרגום מסמכים</h2>
+          <p>תרגום מקצועי של מסמכים רשמיים לפורטוגזית.</p></a
+        >
+      </section>
+    </main>
+    <style>
+      .country-page {
+        max-width: 1150px;
+        margin: auto;
+        padding: 45px 24px 80px;
+      }
+      .country-hero {
+        text-align: center;
+        padding: 45px 20px;
+        background: linear-gradient(135deg, #e6f3ff, #ffe4d2);
+        border-radius: 28px;
+      }
+      .country-hero h1 {
+        font-size: 55px;
+        margin: 5px;
+      }
+      .country-hero > p:last-child {
+        font-size: 20px;
+      }
+      .country-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 25px;
+      }
+      .country-product,
+      .country-service {
+        border: 1px solid #dbe1ea;
+        border-radius: 20px;
+        background: #fff;
+        padding: 24px;
+        color: var(--navy);
+        text-decoration: none;
+      }
+      .featured-country {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        align-items: center;
+        background: #f6fbff;
+      }
+      .featured-country img {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+      }
+      .featured-country span,
+      .country-service span {
+        color: #b25534;
+        font-weight: 800;
+      }
+      .featured-country h2,
+      .country-service h2 {
+        margin: 4px 0;
+      }
+      .featured-country b {
+        color: var(--blue);
+      }
+      .marriage-feature {
+        background: linear-gradient(120deg, #f2f8f4, #fff1e8);
+      }
+      .marriage-visual {
+        height: 220px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        color: #12733b;
+      }
+      .marriage-visual b {
+        position: absolute;
+        font:
+          120px Georgia,
+          serif;
+      }
+      .marriage-visual b:nth-child(2) {
+        transform: translateX(55px);
+        color: #ef744e;
+      }
+      .marriage-visual span {
+        position: absolute;
+        bottom: 18px;
+        font-size: 32px;
+      }
+      @media (max-width: 700px) {
+        .country-page {
+          padding: 20px 12px;
+        }
+        .country-hero h1 {
+          font-size: 36px;
+        }
+        .country-grid {
+          grid-template-columns: 1fr;
+        }
+        .featured-country {
+          grid-template-columns: 1fr;
+        }
+        .featured-country img {
+          height: 180px;
+        }
+        .marriage-visual {
+          height: 150px;
+        }
+        .marriage-visual b {
+          font-size: 90px;
+        }
+      }
+    </style>
+    <script src="unified-header.js?v=58"></script>
+    <script src="unified-footer.js?v=58"></script>
+  <script src="/api/catalog-script"></script>
+    <script src="catalog-display.js"></script>
+  </body>
+</html>

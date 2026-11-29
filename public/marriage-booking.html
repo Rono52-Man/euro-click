@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="רישום נישואין בפורטוגל — בונים מסלול אישי בשלושה שלבים פשוטים"
+    />
+    <title>רישום נישואין בפורטוגל | יורו קליק</title>
+    <style>
+      .marriage-audience {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+        gap: 1.25rem 2.5rem;
+        margin-block: 1.5rem;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border: 1px solid #d5e7ed;
+        border-radius: 1.5rem;
+        background: #fff;
+        color: #092f46;
+      }
+
+      .marriage-audience :is(h2, h3) {
+        margin: 0 0 .5rem;
+        font-size: 1.35rem;
+      }
+
+      .marriage-audience :is(p, ul) {
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      .marriage-audience ul {
+        padding-inline-start: 1.25rem;
+      }
+
+      .citizenship-label {
+        display: inline-block;
+        margin-block-end: .5rem;
+        padding: .25rem .65rem;
+        border-radius: 999px;
+        background: #e0f4f2;
+        color: #075e64;
+        font-weight: 700;
+      }
+
+      .contact-phone-fields {
+        display: grid;
+        grid-template-columns: minmax(7rem, 40%) minmax(0, 1fr);
+        align-items: stretch;
+        gap: .5rem;
+      }
+
+      .contact-row .contact-phone-fields input {
+        min-width: 0;
+        margin: 0;
+      }
+
+      .contact-phone-fields select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #ccddeb;
+        border-radius: .65rem;
+        background: #fff;
+        color: #092f46;
+        padding-inline: .4rem;
+        font: inherit;
+      }
+
+      .document-verification {
+        margin-block-start: 1.75rem;
+      }
+
+      .document-verification h2 {
+        margin: 0 0 .75rem;
+        color: #092f46;
+      }
+
+      .document-questions {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .document-question {
+        display: grid;
+        grid-template-columns: clamp(3rem, 10vw, 6rem) minmax(0, 1fr);
+        align-items: start;
+        gap: 1rem;
+        padding: clamp(.9rem, 3vw, 1.5rem);
+        border: 1px solid #d5e7ed;
+        border-radius: 1rem;
+        background: #fff;
+        color: #092f46;
+      }
+
+      .document-question > img {
+        width: 100%;
+        border-radius: .75rem;
+        background: #edf8fa;
+      }
+
+      .document-question fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .document-question legend {
+        padding: 0;
+        font-weight: 800;
+      }
+
+      .document-answers {
+        display: flex;
+        gap: .5rem;
+        margin-block-start: .65rem;
+      }
+
+      .document-answers label {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .document-answers input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .document-answers span {
+        display: inline-grid;
+        min-width: 4rem;
+        min-height: 2.75rem;
+        place-items: center;
+        border: 1px solid #087478;
+        border-radius: 999px;
+        color: #075e64;
+        font-weight: 700;
+      }
+
+      .document-answers input:checked + span {
+        background: #075e64;
+        color: #fff;
+      }
+
+      .document-answers input:focus-visible + span {
+        outline: 2px solid #075e64;
+        outline-offset: 3px;
+      }
+
+      .document-offer {
+        margin-block-start: 1rem;
+        padding: 1rem;
+        border-radius: .75rem;
+        background: #edf8fa;
+      }
+
+      .document-offer p {
+        margin: 0 0 .25rem;
+      }
+
+      .document-offer fieldset {
+        margin-block-start: .75rem;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="marriage-booking.css?v=51" />
+    <link rel="stylesheet" href="marriage-polish.css?v=51" />
+    <link rel="stylesheet" href="marriage-viewport-fix.css?v=51" />
+  <script src="seo.js?v=57" defer></script></head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <defs>
+        <symbol id="ic-person" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21c.8-5 3.4-8 8-8s7.2 3 8 8" />
+        </symbol>
+        <symbol id="ic-doc" viewBox="0 0 24 24">
+          <path d="M6 2h9l4 4v16H6z" />
+          <path d="M14 2v5h5M9 12h7M9 16h7" />
+        </symbol>
+        <symbol id="ic-stamp" viewBox="0 0 24 24">
+          <path d="M9 14c1-2 1-3 1-5V6a2 2 0 0 1 4 0v3c0 2 0 3 1 5" />
+          <path d="M6 14h12v4H6zM5 22h14" />
+        </symbol>
+        <symbol id="ic-translate" viewBox="0 0 24 24">
+          <path
+            d="M3 5h10M8 3v2c0 5-2 8-5 10M6 9c1 3 3 5 6 6M14 21l4-10 4 10M15.5 17h5"
+          />
+        </symbol>
+        <symbol id="ic-rings" viewBox="0 0 24 24">
+          <circle cx="9" cy="13" r="6" />
+          <circle cx="15" cy="13" r="6" />
+        </symbol>
+        <symbol id="ic-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8 12 3 3 6-7" />
+        </symbol>
+        <symbol id="ic-bank" viewBox="0 0 24 24">
+          <path d="M3 9h18L12 3 3 9Z" />
+          <path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18M2 18h20" />
+        </symbol>
+        <symbol id="ic-headset" viewBox="0 0 24 24">
+          <path
+            d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2ZM20 14h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17 20c-1 1-2 1-4 1"
+          />
+        </symbol>
+        <symbol id="ic-shield" viewBox="0 0 24 24">
+          <path d="M12 2 20 5v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="flow-header">
+      <header class="topbar">
+        <a class="logo" href="index.html" aria-label="יורו קליק — עמוד הבית"
+          ><span class="logo-swoosh">◒</span
+          ><span><b>Euro Click</b><small>PORTUGAL</small></span></a
+        >
+        <div class="top-benefits">
+          <span
+            ><svg><use href="#ic-doc" /></svg>הגשת הבקשה בפורטוגל</span
+          ><span
+            ><svg><use href="#ic-bank" /></svg>אגרת הרשות הפורטוגלית</span
+          ><span
+            ><svg><use href="#ic-headset" /></svg>ליווי אישי עד פתיחת
+            הבקשה</span
+          >
+        </div>
+        <div class="header-price"><b data-premium-price>€299</b><span>מסלול פרימיום</span></div>
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-label="פתיחת תפריט"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <i></i><i></i><i></i>
+        </button>
+      </header>
+      <nav class="mobile-menu" id="mobileMenu" hidden>
+        <a href="index.html">עמוד הבית</a><a href="services.html">כל השירותים</a
+        ><a href="product-portugal-reader.html">קורא כרטיס אזרח פורטוגלי</a
+        ><a href="index.html#process">איך זה עובד?</a
+        ><a href="mailto:info@euroclick.co.il">יצירת קשר</a>
+      </nav>
+    </div>
+    <nav class="stepper detached-stepper" aria-label="שלבי ההזמנה" hidden>
+      <button data-go="2"><i>2</i><span>פרטים אישיים</span></button
+      ><button data-go="3"><i>3</i><span>מסמכים ואימות</span></button
+      ><button data-go="4"><i>4</i><span>סיכום ותשלום</span></button>
+    </nav>
+    <main class="shell">
+      <section class="stage hero-stage" data-stage="1">
+        <article class="purchase-hero">
+          <div class="hero-art">
+            <img
+              src="assets/marriage-hero-v2.webp"
+              alt="מסמכי רישום נישואין, חותמות וטבעות נישואין"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-copy">
+            <p class="kicker">הדרך הפשוטה לרישום רשמי בפורטוגל</p>
+            <h1>רישום נישואין<br />בפורטוגל</h1>
+            <p>
+              מתחילים במסלול הפרימיום ומוסיפים בהמשך את השירותים שאתם צריכים.
+            </p>
+            <div class="hero-services">
+              <div>
+                <img
+                  src="assets/icon-official-documents-v1.png"
+                  alt=""
+                  aria-hidden="true"
+                /><span
+                  ><b>מסמכים רשמיים ומוכרים</b
+                  ><small>בהתאם לדרישות בפורטוגל</small></span
+                >
+              </div>
+              <div>
+                <img
+                  src="assets/icon-portugal-application-v1.png"
+                  alt=""
+                  aria-hidden="true"
+                /><span
+                  ><b>הגשת הבקשה בפורטוגל</b
+                  ><small>מול הרשויות המוסמכות</small></span
+                >
+              </div>
+              <div>
+                <img
+                  src="assets/icon-personal-guidance-v1.png"
+                  alt=""
+                  aria-hidden="true"
+                /><span
+                  ><b>ליווי אישי ומקצועי</b><small>עד פתיחת הבקשה</small></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="purchase-strip">
+            <div class="price-panel">
+              <small>מחיר לזוג</small><strong data-premium-price>€299</strong>
+            </div>
+            <div class="base-copy">
+              <div>
+                <p>מסלול פרימיום</p>
+                <h2>רישום נישואין בפורטוגל</h2>
+                <small>את ההטבות והתוספות בוחרים רק בשלבים הבאים</small>
+              </div>
+            </div>
+            <button class="cta hero-cta" data-next>
+              <span>←</span> מתחילים עכשיו
+            </button>
+          </div>
+          <div class="trust-row">
+            <span
+              ><svg><use href="#ic-shield" /></svg>תהליך מאובטח ופרטי</span
+            ><span
+              ><svg><use href="#ic-check" /></svg>שירות מקצועי ואמין</span
+            ><span
+              ><svg><use href="#ic-headset" /></svg>ליווי אנושי לאורך הדרך</span
+            >
+          </div>
+        </article>
+        <section class="marriage-audience" aria-labelledby="marriage-audience-title">
+          <div>
+            <h2 id="marriage-audience-title">למי זה מיועד?</h2>
+            <p>לזוגות שכבר נישאו, שלפחות אחד מבני הזוג הוא אזרח או אזרחית פורטוגל, ויש להם תעודת נישואין מהרבנות בישראל או תעודת נישואין רשמית ממדינה אחרת.</p>
+          </div>
+          <div>
+            <h3>מתי הרישום יכול לסייע?</h3>
+            <ul>
+              <li>כשמתכננים להגיש בהמשך בקשה לאזרחות פורטוגלית לילדים הקטינים, בכפוף לתנאי הזכאות.</li>
+              <li>כשמתכננים לעבור יחד למדינה באיחוד האירופי, ובן או בת הזוג ללא אזרחות אירופית עשויים להידרש להוכיח את הנישואין לצורך הסדרת המגורים.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+      <section class="stage" data-stage="2">
+        <div class="stage-heading">
+          <div class="stage-icon">
+            <svg><use href="#ic-person" /></svg>
+          </div>
+          <div>
+            <small>שלב 2</small>
+            <h1>פרטים אישיים</h1>
+            <p>כמה פרטים קצרים כדי להכין את ההזמנה לשני בני הזוג.</p>
+          </div>
+        </div>
+        <form id="detailsForm" class="details-grid">
+          <div class="person-card">
+            <h2>בן או בת זוג 1</h2>
+            <span class="citizenship-label">🇵🇹 אזרח או אזרחית פורטוגל</span>
+            <label
+              >שם מלא<input
+                name="person1"
+                required
+                autocomplete="name"
+                placeholder="כפי שמופיע במסמך הרשמי"
+            /></label>
+            <p class="privacy-hint">
+              את המסמכים ופרטי הזיהוי נבקש רק לאחר אישור ההזמנה.
+            </p>
+          </div>
+          <div class="person-card">
+            <h2>בן או בת זוג 2</h2>
+            <label
+              >שם מלא<input
+                name="person2"
+                required
+                autocomplete="name"
+                placeholder="כפי שמופיע במסמך הרשמי"
+            /></label>
+            <p class="privacy-hint">
+              בשלב הזה אין צורך להעלות מסמכים או להזין מספרי זהות.
+            </p>
+          </div>
+          <div class="contact-row">
+            <div>
+              <label for="contactPhone">טלפון ליצירת קשר</label>
+              <div class="contact-phone-fields" dir="ltr">
+                <select id="phoneCountry" name="phoneCountry" aria-label="מדינה וקידומת טלפון">
+                  <option value="IL">🇮🇱 ישראל +972</option>
+                </select>
+                <input id="contactPhone" name="phone" type="tel" autocomplete="tel"
+                  required placeholder="050-234-5678" />
+              </div>
+            </div>
+            <label
+              >דוא״ל<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+            /></label>
+          </div>
+        </form>
+        <div class="notice">
+          🔒 הפרטים נשמרים באופן מאובטח ומשמשים להכנת ההזמנה בלבד.
+        </div>
+        <div class="actions">
+          <button class="back" data-back>→ חזרה</button
+          ><button class="cta" data-next data-validate="detailsForm">
+            המשך למסמכים ואימות <span>←</span>
+          </button>
+        </div>
+      </section>
+      <section class="stage" data-stage="3">
+        <div class="stage-heading with-visual">
+          <div class="stage-icon">
+            <svg><use href="#ic-doc" /></svg>
+          </div>
+          <div>
+            <small>שלב 3</small>
+            <h1>מסמכים, אפוסטיל ואימות</h1>
+            <p>ענו על השאלות לגבי המסמכים שלכם ובחרו את שירותי האימות הדרושים.</p>
+          </div>
+          <img
+            src="assets/israel-documents-v2.webp"
+            alt="תיק מסמכים ישראליים מסודר"
+            loading="lazy"
+          />
+        </div>
+        <div class="document-questions" id="documentQuestions">
+          <article class="document-question" data-document-question>
+            <img src="assets/service-copy-certificate.webp" alt="" loading="lazy" />
+            <div>
+              <fieldset>
+                <legend>האם חסרה לכם תעודת נישואין מקורית שהונפקה בשנתיים האחרונות עם אפוסטיל?</legend>
+                <div class="document-answers">
+                <label><input type="radio" name="copy" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="copy" value="no" /><span>לא</span></label>
+              </div>
+              </fieldset>
+              <div class="document-offer" data-trigger="yes" hidden>
+                <p>אם אין לכם תעודת נישואין מקורית מהשנתיים האחרונות עם אפוסטיל, נוכל לסייע בהנפקת עותק רשמי מהרבנות בישראל.</p>
+                <a href="certificate-copy.html">פרטי השירות</a>
+                <fieldset>
+                  <legend>להוסיף את השירות ב־<bdi>€59</bdi>?</legend>
+                  <div class="document-answers">
+                <label><input type="radio" name="copy-purchase" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="copy-purchase" value="no" /><span>לא</span></label>
+              </div>
+                </fieldset>
+              </div>
+              <input type="checkbox" hidden data-name="עותק נוסף של תעודת נישואין" data-offer-id="copy" data-price="59" />
+            </div>
+          </article>
+          <article class="document-question" data-document-question>
+            <img src="assets/service-certificate-correction.webp" alt="" loading="lazy" />
+            <div>
+              <fieldset>
+                <legend>האם צריך לתקן שם או תאריך בתעודת הנישואין?</legend>
+                <small>בדקו שכל השמות והתאריכים נכונים ותואמים למסמכים שלכם.</small>
+                <div class="document-answers">
+                <label><input type="radio" name="correction" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="correction" value="no" /><span>לא</span></label>
+              </div>
+              </fieldset>
+              <div class="document-offer" data-trigger="yes" hidden>
+                <p>אם התעודה הונפקה בישראל, נוכל לסייע בתיקון שלה.</p>
+                <a href="certificate-correction.html">פרטי השירות</a>
+                <fieldset>
+                  <legend>להוסיף את השירות ב־<bdi>€99</bdi>?</legend>
+                  <div class="document-answers">
+                <label><input type="radio" name="correction-purchase" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="correction-purchase" value="no" /><span>לא</span></label>
+              </div>
+                </fieldset>
+              </div>
+              <input type="checkbox" hidden data-name="תיקון תעודת נישואין" data-offer-id="correction" data-price="99" />
+            </div>
+          </article>
+          <article class="document-question" data-document-question>
+            <img src="assets/service-interior-documents.webp" alt="" loading="lazy" />
+            <div>
+              <fieldset>
+                <legend>האם יש לכם תעודת לידה ותמצית רישום של בן או בת הזוג שאינם אזרחי פורטוגל?</legend>
+                <div class="document-answers">
+                <label><input type="radio" name="interior" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="interior" value="no" /><span>לא</span></label>
+              </div>
+              </fieldset>
+              <div class="document-offer" data-trigger="no" hidden>
+                <p>אפשר להוסיף את שירות ״מסמכים ממשרד הפנים״ להנפקת תעודת לידה ותמצית רישום.</p>
+                <a href="interior-documents.html">פרטי השירות</a>
+                <fieldset>
+                  <legend>להוסיף את השירות ב־<bdi>€55</bdi>?</legend>
+                  <div class="document-answers">
+                <label><input type="radio" name="interior-purchase" value="yes" /><span>כן</span></label>
+                <label><input type="radio" name="interior-purchase" value="no" /><span>לא</span></label>
+              </div>
+                </fieldset>
+              </div>
+              <input type="checkbox" hidden data-name="מסמכים ממשרד הפנים" data-offer-id="interior" data-price="55" />
+            </div>
+          </article>
+        </div>
+        <section class="document-verification" aria-labelledby="verification-title">
+          <h2 id="verification-title">אפוסטיל ואימות</h2>
+          <div class="option-list">
+            <label class="option"
+              ><input
+                type="checkbox"
+                data-name="אפוסטיל לתעודת הנישואין"
+                data-offer-id="apostille:self" data-price="69"
+              /><span class="product-thumb"
+                ><img
+                  src="assets/service-apostille-marriage.webp"
+                  alt="אפוסטיל לתעודת הנישואין" /></span
+              ><span class="opt-copy"
+                ><b>אפוסטיל לתעודת הנישואין</b
+                ><small>אימות במשרד החוץ בירושלים</small></span
+              ><strong>€69</strong><i>להוסיף למסלול</i></label
+            ><label class="option"
+              ><input
+                type="checkbox"
+                data-name="אפוסטיל למסמכי משרד הפנים"
+                data-offer-id="interior-apostille" data-price="69"
+              /><span class="product-thumb"
+                ><img
+                  src="assets/service-apostille-interior.webp"
+                  alt="אפוסטיל למסמכי משרד הפנים" /></span
+              ><span class="opt-copy"
+                ><b>אפוסטיל למסמכי משרד הפנים</b
+                ><small>אימות רשמי במשרד החוץ בירושלים</small></span
+              ><strong>€69</strong><i>להוסיף למסלול</i></label
+            ><label class="option"
+              ><input
+                type="checkbox"
+                data-name="אימות נוטריוני לדרכון בישראל או בפורטוגל"
+                data-offer-id="notary" data-price="89"
+              /><span class="product-thumb"
+                ><img
+                  src="assets/service-passport-notary.webp"
+                  alt="אימות נוטריוני לדרכון בישראל או בפורטוגל" /></span
+              ><span class="opt-copy"
+                ><b>אימות נוטריוני לדרכון בישראל או בפורטוגל</b
+                ><small>אימות עותק הדרכון לשימוש בתהליך רישום הנישואין</small></span
+              ><strong>€89</strong><i>להוסיף למסלול</i></label
+            >
+          </div>
+        </section>
+        <div class="actions">
+          <button class="back" data-back>→ חזרה</button>
+          <button class="cta" data-next>לסיכום ההזמנה <span>←</span></button>
+        </div>
+      </section>
+      <section class="stage" data-stage="4">
+        <div class="stage-heading">
+          <div class="stage-icon">
+            <svg><use href="#ic-check" /></svg>
+          </div>
+          <div>
+            <small>שלב 4 — סיום</small>
+            <h1>סיכום ושליחת הזמנה</h1>
+            <p>עברו על הבחירה. לא נחייב אתכם על תוספת בלי שבחרתם בה.</p>
+          </div>
+        </div>
+        <div class="summary-layout">
+          <div class="final-summary">
+            <div class="summary-base">
+              <span><b>מסלול פרימיום</b><small>רישום נישואין בפורטוגל</small></span
+              ><strong data-premium-price>€299</strong>
+            </div>
+            <h3>תוספות שנבחרו</h3>
+            <ul id="summaryList"></ul>
+            <div class="currency-note">
+              כל המחירים והחיובים במערכת מוצגים ביורו.
+            </div>
+            <div class="summary-totals">
+              <p><span>מסלול פרימיום</span><b data-premium-price>€299</b></p>
+              <p><span>תוספות</span><b id="ilsTotal">€0</b></p>
+            </div>
+          </div>
+          <aside class="checkout-card">
+            <span class="secure">🔒 הזמנה מאובטחת</span>
+            <h2>המסלול שלכם מוכן</h2>
+            <p>
+              התשלום מתבצע בעמוד המאובטח של Stripe.
+            </p>
+            <button class="cta big" id="submitOrder">
+              המשך לתשלום <span>←</span></button
+            ><button class="back" data-back>שינוי הבחירה</button>
+            <div class="assurances">
+              <span>✓ שירות מקצועי ואמין</span
+              ><span>✓ ללא חיוב על תוספות שלא נבחרו</span
+              ><span>✓ ליווי אנושי עד סיום התהליך</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="stage success" data-stage="5">
+        <div class="success-check">✓</div>
+        <p class="kicker">ההזמנה התקבלה</p>
+        <h1>מעולה, מתחילים</h1>
+        <p>
+          שלחנו את פרטי המסלול לצוות יורו קליק. נציג יחזור אליכם כדי לאשר את
+          הבחירה ולהמשיך את התהליך.
+        </p>
+        <a href="index.html">חזרה לעמוד הראשי</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html"
+            ><span class="logo-swoosh">◒</span
+            ><span><b>Euro Click</b><small>PORTUGAL</small></span></a
+          >
+          <p>שירותים ומסמכים לאזרחים אירופאים — בצורה פשוטה, ברורה ומאובטחת.</p>
+        </div>
+        <div class="footer-column">
+          <h3>שירותים</h3>
+          <a href="services.html">כל השירותים</a
+          ><a href="marriage-booking.html">רישום נישואין בפורטוגל</a
+          ><a href="product-portugal-reader.html">קורא כרטיס אזרח פורטוגלי</a>
+        </div>
+        <div class="footer-column">
+          <h3>מידע ועזרה</h3>
+          <a href="index.html#process">איך זה עובד?</a
+          ><a href="services.html">שירותים בודדים</a
+          ><a href="mailto:info@euroclick.co.il">יצירת קשר</a>
+        </div>
+        <div class="footer-assurance">
+          <h3>רכישה בטוחה</h3>
+          <span>✓ תהליך מאובטח ופרטי</span><span>✓ ליווי אנושי ומקצועי</span
+          ><span>✓ משלמים רק על מה שבוחרים</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Euro Click. כל הזכויות שמורות.</span>
+        <div>
+          <a href="privacy.html">מדיניות פרטיות</a
+          ><a href="terms.html">תנאי שימוש</a
+          ><a href="accessibility.html">הצהרת נגישות</a>
+        </div>
+      </div>
+    </footer>
+    <aside class="sticky-cart" id="stickyCart">
+      <div>
+        <small>המסלול שלכם</small><b><span data-premium-price>€299</span> <span id="stickyIls"></span></b>
+      </div>
+      <button data-next>המשך <span>←</span></button>
+    </aside>
+    <div class="toast" id="toast"></div>
+    <script src="tracking.js"></script>
+    <script src="phone-metadata.js?v=1.13.16"></script>
+    <script src="/api/catalog-script"></script><script src="marriage-booking.js?v=70"></script>
+    <script src="unified-header.js?v=58"></script>
+    <script src="unified-footer.js?v=58"></script>
+  </body>
+</html>

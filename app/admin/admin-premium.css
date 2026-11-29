@@ -1,0 +1,10 @@
+.admin{background:linear-gradient(180deg,#f7fbfc,#edf7fa);color:#0b2340;grid-template-columns:240px 1fr}
+.admin>aside{background:linear-gradient(180deg,#06243b,#083852);border-left:3px solid #079a9a}
+.admin nav b{background:#079a9a;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.stats article{border-color:#d8e6ee;border-radius:18px;box-shadow:0 8px 26px rgba(6,36,59,.07)}
+.orders{border-color:#d8e6ee;border-radius:20px;box-shadow:0 18px 50px rgba(6,36,59,.09)}
+.thead{background:#e8f6f5;color:#356b70}
+.save{background:#ffc627;color:#06243b;font-weight:900;box-shadow:0 4px 0 #eba900}
+.pay{font-style:normal;padding:5px 9px;border-radius:20px;background:#eef2f5;color:#647486;font-size:11px}.pay.paid{background:#dff7ec;color:#087553}.order-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.order-meta span{background:#eef7f8;border-radius:12px;padding:10px;display:grid}.order-meta small{color:#678}.order-meta b{overflow-wrap:anywhere}
+.thead,.row{grid-template-columns:1fr 1.4fr 1fr .9fr .8fr .8fr .9fr}
+@media(max-width:800px){.admin{grid-template-columns:1fr}.admin>aside{border-left:0;border-bottom:3px solid #079a9a}.thead,.row{grid-template-columns:1fr 1fr}}

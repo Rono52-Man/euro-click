@@ -1,0 +1,11 @@
+.catalog-editor { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); color: #092f46; font-family: Arial, sans-serif; }
+.catalog-editor-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: center; gap: 1rem; padding: 1rem; margin-block: .65rem; border: 1px solid #d5e7ed; border-radius: 1rem; background: #f3fafb; }
+.catalog-editor-row label { display: grid; gap: .35rem; }
+.catalog-editor-row input[type=number] { width: 100%; padding: .55rem; border: 1px solid #a8c4cf; border-radius: .4rem; }
+.catalog-editor-row .catalog-active { display: flex; align-items: center; }
+.catalog-editor-row button { background: #076b72; color: white; border: 0; border-radius: .5rem; padding: .65rem 1rem; cursor: pointer; }
+.catalog-editor-row small { display: block; margin-top: .25rem; }
+@media (max-width: 640px) {
+  .catalog-editor-row { grid-template-columns: 1fr 1fr; }
+  .catalog-editor-row strong { grid-column: 1 / -1; }
+}

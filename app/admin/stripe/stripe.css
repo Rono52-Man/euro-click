@@ -1,0 +1,9 @@
+.stripe-settings { max-width: 52rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); font-family: Arial, sans-serif; color: #092f46; }
+.stripe-settings nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.stripe-settings a { color: #076b72; }
+.stripe-settings section { border: 1px solid #d5e7ed; border-radius: 1rem; padding: 1rem 1.25rem; margin-block: 1rem; background: #f3fafb; }
+.stripe-settings h2 { margin-block-start: 0; }
+.stripe-settings dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid #d5e7ed; }
+.stripe-settings dd { margin: 0; font-weight: 700; }
+.stripe-settings ol { padding-inline-start: 1.4rem; line-height: 1.7; }
+.stripe-settings code { overflow-wrap: anywhere; }
