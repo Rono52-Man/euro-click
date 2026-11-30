@@ -4,4 +4,4 @@
  * That rewrites canonicals, Open Graph URLs, the sitemap, robots.txt and llms.txt.
  * Payment return URLs in lib/stripe-checkout.ts are separate and are not rewritten here.
  */
-export const siteUrl = "https://euro-click.oved.chatgpt.site";
+export const siteUrl = "https://euroclick.co.il";

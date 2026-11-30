@@ -37,4 +37,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://euro-click.oved.chatgpt.site/sitemap.xml
+Sitemap: https://euroclick.co.il/sitemap.xml

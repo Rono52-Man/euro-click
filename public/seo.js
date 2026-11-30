@@ -1,7 +1,7 @@
 (function () {
   if (document.querySelector("script[data-seo-static]")) return;
 
-  const SITE = (window.EURO_CLICK_SITE_URL || "https://euro-click.oved.chatgpt.site").replace(/\/$/, "");
+  const SITE = (window.EURO_CLICK_SITE_URL || "https://euroclick.co.il").replace(/\/$/, "");
   const BRAND = "Euro Click";
   const path = location.pathname.replace(/\.html$/, "") || "/";
   const canonicalPath = path === "/index" ? "/" : path;
