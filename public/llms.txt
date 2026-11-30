@@ -1,20 +1,34 @@
-# Euro Click
+# Euro Click (יורו קליק)
 
-Euro Click מספקת שירותים מודולריים לאזרחים אירופאים ולבני משפחותיהם, עם התמחות בשירותים הקשורים לפורטוגל.
+Euro Click (יורו קליק) היא פלטפורמת שירותים מודולרית לאזרחים אירופאים ולבני משפחותיהם, עם התמחות בפורטוגל. אפשר לרכוש שירות בודד או לבנות מסלול. המחירים באתר מוצגים באירו ונכונים למועד הפרסום באתר. דוא״ל: info@euroclick.co.il.
 
-## שירותים מרכזיים
+החברה אינה מגישה בקשת אזרחות פורטוגלית מלאה ואינה מבטיחה תוצאה של אזרחות, של רישום או של קבלת מסמך ברשות.
 
-- רישום נישואין בפורטוגל: https://euro-click.oved.chatgpt.site/marriage-booking
-- אפוסטיל לתעודת נישואין: https://euro-click.oved.chatgpt.site/apostille-marriage
-- קורא כרטיס אזרח פורטוגלי: https://euro-click.oved.chatgpt.site/product-portugal-reader
+DE, PT ו־AT באתר הם סינון לפי מדינה: גרמניה, פורטוגל ואוסטריה. הם אינם דגמים של קורא הכרטיס.
+
+## מה הלקוח עושה בעצמו
+
+- קורא כרטיס אזרח פורטוגלי (Cartão de Cidadão), החל מ־€14. דגם תואם €14, דגם מקורי €25. משלוח מישראל ותמיכה בעברית. החיבור, ההזדהות והפעולות מול הרשויות הם של הלקוח: https://euro-click.oved.chatgpt.site/product-portugal-reader
+
+## שירותים שהחברה מבצעת
+
+- רישום נישואין בפורטוגל, מסלול פרימיום €299 לזוג: https://euro-click.oved.chatgpt.site/marriage-booking
+- אפוסטיל לתעודת נישואין, €69 במסירה עצמית או €84 עם שליח: https://euro-click.oved.chatgpt.site/apostille-marriage
+- אפוסטיל למסמכי משרד הפנים, €69: https://euro-click.oved.chatgpt.site/interior-apostille
+- עותק נוסף של תעודת נישואין מהרבנות בישראל, €59: https://euro-click.oved.chatgpt.site/certificate-copy
+- תיקון תעודת נישואין, €99: https://euro-click.oved.chatgpt.site/certificate-correction
+- מסמכים ממשרד הפנים, €55: https://euro-click.oved.chatgpt.site/interior-documents
+- תרגום תעודת נישואין לפורטוגזית, €99 במסלול חסכוני או €149 במסלול מהיר: https://euro-click.oved.chatgpt.site/marriage-translation
+- תרגום מסמכי משרד הפנים לפורטוגזית, €115 במסלול חסכוני או €169 במסלול מהיר: https://euro-click.oved.chatgpt.site/interior-translation
+- אימות נוטריוני לדרכון, €89: https://euro-click.oved.chatgpt.site/passport-notary
+
+## עמודים
+
+- דף הבית: https://euro-click.oved.chatgpt.site/
+- שירותי פורטוגל: https://euro-click.oved.chatgpt.site/portugal
 - קטלוג השירותים: https://euro-click.oved.chatgpt.site/services
-
-## מידע ועזרה
-
-- מרכז מידע ומדריכים: https://euro-click.oved.chatgpt.site/information-center
+- מרכז מידע: https://euro-click.oved.chatgpt.site/information-center
 - איך זה עובד: https://euro-click.oved.chatgpt.site/how-it-works
 - שאלות נפוצות: https://euro-click.oved.chatgpt.site/faq
-- מעקב הזמנה: https://euro-click.oved.chatgpt.site/track-order
+- אודות: https://euro-click.oved.chatgpt.site/about
 - יצירת קשר: https://euro-click.oved.chatgpt.site/contact
-
-המחירים באתר מוצגים באירו. השירותים ניתנים לרכישה בנפרד או כחלק ממסלול, בהתאם לצורך.
