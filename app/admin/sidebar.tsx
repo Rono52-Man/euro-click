@@ -8,7 +8,7 @@ const pages = [
   { path: "/admin/stripe", label: "Stripe" },
 ];
 
-export default function AdminSidebar({ signOut }: { signOut: string }) {
+export default function AdminSidebar() {
   const pathname = usePathname().replace(/\/$/, "");
   return <aside className="admin-sidebar">
     <div className="logo"><span dir="ltr">Euro Click</span><small>ניהול האתר</small></div>
@@ -16,6 +16,9 @@ export default function AdminSidebar({ signOut }: { signOut: string }) {
       {pages.map(({ path, label }) => <a href={path} key={path}
         aria-current={pathname === path ? "page" : undefined}>{label}</a>)}
     </nav>
-    <a className="admin-signout" href={signOut} target="_top">יציאה מהמערכת</a>
+    <form className="admin-signout" method="post" action="/api/admin/session">
+      <input type="hidden" name="intent" value="logout" />
+      <button type="submit">יציאה מהמערכת</button>
+    </form>
   </aside>;
 }

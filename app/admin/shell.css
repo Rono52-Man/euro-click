@@ -27,6 +27,17 @@
 .admin-shell .tools input { min-width: 0; }
 .admin-shell .row span { min-width: 0; overflow-wrap: anywhere; }
 .admin-denied { padding: 2rem; }
+.admin-signout button { margin-top: auto; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 0; text-align: inherit; }
+.admin-login { min-height: 70vh; display: grid; place-items: center; }
+.admin-login form { width: min(28rem, 100%); background: #fff; border: 1px solid #d5e7ed; border-radius: 1.25rem; padding: 2rem; display: grid; gap: .9rem; }
+.admin-login h1 { margin: 0; font-size: 2rem; }
+.admin-login label { display: grid; gap: .35rem; font-weight: 700; }
+.admin-login input { border: 1px solid #cbd7dc; border-radius: .7rem; padding: .75rem; font: inherit; }
+.admin-login button { border: 0; border-radius: .7rem; background: #078f87; color: #fff; font: inherit; font-weight: 800; padding: .8rem; cursor: pointer; }
+.admin-login-error { margin: 0; color: #8d2f2f; }
+.missing-page { min-height: 70vh; display: grid; align-content: center; justify-items: start; gap: .6rem; padding: 2rem; }
+.missing-page h1 { margin: 0; font-size: 2.4rem; }
+.missing-page a { color: #075e64; font-weight: 800; }
 @media (max-width: 800px) {
   .admin.admin-shell { grid-template-columns: minmax(0, 1fr); }
   .admin.admin-shell > .admin-sidebar { border-inline-end: 0; border-block-end: 1px solid #d5e7ed; }

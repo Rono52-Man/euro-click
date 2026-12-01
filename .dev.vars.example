@@ -1,5 +1,9 @@
-# The local sign-in account used by the existing development server.
-ADMIN_EMAIL=seedy@sites.test
+# Required before /admin can be opened. Names only; set real values in .dev.vars
+# locally and as Worker secrets in production. Admin stays closed if any is missing.
+# ADMIN_SESSION_SECRET must be at least 16 characters.
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+ADMIN_SESSION_SECRET=
 # Optional Stripe sandbox credentials. Fill these only in .dev.vars.
 # STRIPE_SECRET_KEY=
 # STRIPE_WEBHOOK_SECRET=
