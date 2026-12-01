@@ -1,8 +1,10 @@
+import { env } from "cloudflare:workers";
 import { adminSecrets } from "../../../../lib/admin-auth";
+import { authenticateAdminUser, normalizeEmail } from "../../../../lib/admin-users";
 import {
   clearSessionCookie,
   credentialsMatch,
-  issueSession,
+  issueAdminSession,
   safeAdminNext,
   sameOriginPost,
   sessionCookie,
@@ -22,11 +24,16 @@ export async function POST(request: Request) {
   if (!secrets) return redirectTo(new URL("/admin/login?error=unconfigured", url));
   const email = String(form?.get("email") ?? "");
   const password = String(form?.get("password") ?? "");
-  if (!await credentialsMatch(email, password, secrets)) {
-    return redirectTo(new URL("/admin/login?error=invalid", url));
+  let sessionEmail: string | null = null;
+  if (await credentialsMatch(email, password, secrets)) {
+    sessionEmail = secrets.email;
+  } else if (env.DB && password.length <= 1024 && normalizeEmail(email) !== secrets.email) {
+    const member = await authenticateAdminUser(env.DB, email, password);
+    sessionEmail = member?.email ?? null;
   }
+  if (!sessionEmail) return redirectTo(new URL("/admin/login?error=invalid", url));
   const destination = new URL(safeAdminNext(String(form?.get("next") ?? "")), url);
-  return redirectTo(destination, sessionCookie(await issueSession(secrets), url));
+  return redirectTo(destination, sessionCookie(await issueAdminSession(sessionEmail, secrets.sessionSecret), url));
 }
 
 function redirectTo(location: URL, cookie?: string) {

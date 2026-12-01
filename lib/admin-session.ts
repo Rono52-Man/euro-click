@@ -28,11 +28,19 @@ export async function credentialsMatch(email: string, password: string, secrets:
   return emailOk && passwordOk;
 }
 
-export async function issueSession(secrets: AdminSecrets, now = Date.now()): Promise<string> {
+export async function sameEmail(left: string, right: string): Promise<boolean> {
+  return fixedEqual(left.trim().toLowerCase(), right.trim().toLowerCase());
+}
+
+export async function issueAdminSession(email: string, sessionSecret: string, now = Date.now()): Promise<string> {
   const exp = Math.floor(now / 1000) + SESSION_TTL_SECONDS;
-  const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify({ e: secrets.email, exp })));
-  const signature = await sign(payload, secrets.sessionSecret);
+  const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify({ e: email.trim().toLowerCase(), exp })));
+  const signature = await sign(payload, sessionSecret);
   return `${payload}.${signature}`;
+}
+
+export async function issueSession(secrets: AdminSecrets, now = Date.now()): Promise<string> {
+  return issueAdminSession(secrets.email, secrets.sessionSecret, now);
 }
 
 export async function readSession(token: string | undefined, secrets: AdminSecrets, now = Date.now()): Promise<{ email: string } | null> {
@@ -50,17 +58,19 @@ export async function readSession(token: string | undefined, secrets: AdminSecre
     return null;
   }
   if (!timingSafeEqualBytes(signatureBytes, base64UrlDecode(expected))) return null;
-  let body: { e?: unknown; exp?: unknown };
+  let body: { e?: unknown; exp?: unknown; s?: unknown };
   try {
-    body = JSON.parse(new TextDecoder().decode(payloadBytes)) as { e?: unknown; exp?: unknown };
+    body = JSON.parse(new TextDecoder().decode(payloadBytes)) as { e?: unknown; exp?: unknown; s?: unknown };
   } catch {
     return null;
   }
+  if (body.s !== undefined) return null;
   if (typeof body.e !== "string" || typeof body.exp !== "number" || !Number.isFinite(body.exp)) return null;
+  const email = body.e.trim().toLowerCase();
+  if (!email.includes("@") || email.length > 200 || /\s/.test(email)) return null;
   if (body.exp * 1000 <= now) return null;
   if (body.exp * 1000 > now + SESSION_TTL_SECONDS * 1000 + 60_000) return null;
-  if (!await fixedEqual(body.e, secrets.email)) return null;
-  return { email: secrets.email };
+  return { email };
 }
 
 export function sessionCookie(token: string, url: URL): string {

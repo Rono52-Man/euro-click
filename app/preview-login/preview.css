@@ -1,0 +1,43 @@
+.preview-login {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fffaf6;
+  color: #091c43;
+  font-family: Heebo, Arial, sans-serif;
+}
+.preview-card {
+  width: min(28rem, 100%);
+  background: #fff;
+  border: 1px solid rgba(7, 29, 76, .12);
+  border-radius: 28px;
+  box-shadow: 0 12px 35px rgba(6, 30, 78, .13);
+  padding: 32px 28px;
+  display: grid;
+  gap: 12px;
+}
+.preview-card form { display: grid; gap: 12px; }
+.preview-card p { margin: 0; line-height: 1.55; }
+.preview-card h1 { margin: 0; font-size: 2rem; }
+.preview-brand { font-weight: 900; letter-spacing: .04em; }
+.preview-card label { display: grid; gap: .35rem; font-weight: 700; }
+.preview-card input {
+  border: 1px solid #bbc5d4;
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  background: #fff;
+  color: #091c43;
+}
+.preview-card button {
+  border: 0;
+  border-radius: 999px;
+  background: #084da8;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.preview-error { color: #8d2f2f; font-weight: 700; }

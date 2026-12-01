@@ -61,6 +61,9 @@ export default defineConfig(async ({ command }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          // Public HTML is uploaded as a static asset. The Worker must run
+          // first so the maintenance gate can answer before those files.
+          assets: { binding: "ASSETS", run_worker_first: true },
           ...(command === "serve"
             ? {
                 services: [

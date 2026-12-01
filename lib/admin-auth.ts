@@ -1,7 +1,8 @@
 import { env } from "cloudflare:workers";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { ADMIN_COOKIE, parseAdminSecrets, readSession, type AdminSecrets } from "./admin-session";
+import { sessionIsActiveAdmin } from "./admin-users";
+import { ADMIN_COOKIE, parseAdminSecrets, readSession, sameEmail, type AdminSecrets } from "./admin-session";
 
 export function adminSecrets(): AdminSecrets | null {
   return parseAdminSecrets({
@@ -19,7 +20,10 @@ export async function currentAdmin(): Promise<{ email: string } | null> {
   const secrets = adminSecrets();
   if (!secrets) return null;
   const jar = await cookies();
-  return readSession(jar.get(ADMIN_COOKIE)?.value, secrets);
+  const session = await readSession(jar.get(ADMIN_COOKIE)?.value, secrets);
+  if (!session) return null;
+  if (!await sessionIsActiveAdmin(env.DB, session.email, secrets.email)) return null;
+  return { email: (await sameEmail(session.email, secrets.email)) ? secrets.email : session.email };
 }
 
 export async function requireAdmin(): Promise<{ email: string }> {
