@@ -7,3 +7,6 @@ ADMIN_SESSION_SECRET=
 # Optional Stripe sandbox credentials. Fill these only in .dev.vars.
 # STRIPE_SECRET_KEY=
 # STRIPE_WEBHOOK_SECRET=
+# Optional guest preview password. Used by /preview-login only when no
+# preview password has been saved from /admin. Never grants /admin access.
+# PREVIEW_PASSWORD=

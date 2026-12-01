@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { adminSecrets } from "../lib/admin-auth";
-import { ADMIN_COOKIE, readSession, safeAdminNext } from "../lib/admin-session";
+import { currentAdmin } from "../lib/admin-auth";
+import { safeAdminNext } from "../lib/admin-session";
 
 export type ChatGPTUser = {
   userId: string;
@@ -11,12 +10,9 @@ export type ChatGPTUser = {
 };
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
-  const secrets = adminSecrets();
-  if (!secrets) return null;
-  const jar = await cookies();
-  const session = await readSession(jar.get(ADMIN_COOKIE)?.value, secrets);
-  if (!session) return null;
-  return { userId: "admin", displayName: session.email, email: session.email, fullName: null };
+  const admin = await currentAdmin();
+  if (!admin) return null;
+  return { userId: "admin", displayName: admin.email, email: admin.email, fullName: null };
 }
 
 export async function requireChatGPTUser(returnTo: string): Promise<ChatGPTUser> {

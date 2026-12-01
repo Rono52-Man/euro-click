@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   clearSessionCookie,
   credentialsMatch,
+  issueAdminSession,
   issueSession,
   parseAdminSecrets,
   readSession,
@@ -46,6 +47,14 @@ test("login cookie is signed, httpOnly, secure on https, and logout clears it", 
   assert.equal(await readSession(token, secrets, 1_700_000_000_000 + 13 * 60 * 60 * 1000), null);
   assert.match(clearSessionCookie(url), /Max-Age=0/);
   assert.match(clearSessionCookie(url), /Secure/);
+});
+
+test("a signed session keeps that admin email, including admins other than the primary account", async () => {
+  const now = 1_700_000_000_000;
+  const token = await issueAdminSession("Amit@EuroClick.co.il", secrets.sessionSecret, now);
+  assert.deepEqual(await readSession(token, secrets, now), { email: "amit@euroclick.co.il" });
+  assert.equal(await readSession(token, { ...secrets, sessionSecret: "another-session-secret" }, now), null);
+  assert.equal(await readSession(await issueAdminSession("not-an-email", secrets.sessionSecret, now), secrets, now), null);
 });
 
 test("return path stays inside the admin area", () => {

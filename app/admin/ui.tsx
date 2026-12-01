@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 type O = {
   id: number;
   orderNumber: string;
@@ -27,8 +27,10 @@ const labels: any = {
 };
 export default function AdminClient({
   name,
+  children,
 }: {
   name: string;
+  children?: ReactNode;
 }) {
   const [orders, setOrders] = useState<O[]>([]),
     [q, setQ] = useState(""),
@@ -73,6 +75,7 @@ export default function AdminClient({
             {new Date().toLocaleDateString("he-IL", { dateStyle: "full" })}
           </span>
         </header>
+        {children}
         <section className="stats">
           <article>
             <i>סה״כ הזמנות</i>
