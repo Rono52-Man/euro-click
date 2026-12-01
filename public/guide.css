@@ -1,0 +1,124 @@
+.info-hero .crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+  color: #d7eef0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.info-hero .crumbs a {
+  color: #fff;
+  text-decoration: none;
+}
+.info-hero .crumbs span[aria-hidden] {
+  opacity: 0.7;
+}
+.info-hero p.direct-answer {
+  width: auto;
+  max-width: 760px;
+  margin: 14px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #f4fbfd;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.info-hero .updated {
+  margin: 16px 0 0;
+  color: #d5ece8;
+  font-size: 14px;
+  font-weight: 700;
+}
+.guide-main {
+  width: min(980px, calc(100% - 32px));
+}
+.guide-main .seo-panel,
+.guide-main .direct-answer {
+  width: auto;
+}
+.guide-steps {
+  margin: 0;
+  padding: 0 1.2em 0 0;
+  display: grid;
+  gap: 12px;
+}
+.guide-steps li {
+  background: #fff;
+  border: 1px solid #d8e7ed;
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.guide-steps h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.guide-steps p {
+  margin: 0;
+}
+.source-list {
+  margin: 0;
+  padding: 0 1.1em 0 0;
+}
+.source-list li {
+  margin: 8px 0;
+}
+.source-list a {
+  color: #067f80;
+  font-weight: 800;
+}
+.inquiry-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+.inquiry-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+}
+.inquiry-form input {
+  width: 100%;
+  border: 1px solid #cbdde5;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font: inherit;
+  background: #fbfdfe;
+  color: #082f49;
+}
+.inquiry-form button,
+.guide-main .primary-link {
+  border: 0;
+  background: #ffc329;
+  color: #062f4a;
+  border-radius: 13px;
+  padding: 14px 18px;
+  font: 900 16px Heebo, Arial, sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.inquiry-note {
+  margin: 0;
+  color: #5c7082;
+}
+#leadStatus {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e9f8f5;
+  color: #087b72;
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .guide-main {
+    width: min(100% - 28px, 680px);
+  }
+  .info-hero p.direct-answer {
+    font-size: 16px;
+  }
+}
