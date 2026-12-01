@@ -11,7 +11,7 @@ const stages=[...document.querySelectorAll('.stage')],steps=[...document.querySe
 const pricing = window.EC_PRICING;
 const available = deliveryInputs.filter(input => pricing?.['apostille:' + input.value]?.active !== false);
 if (pricing?.apostille?.active === false || !available.length) {
-  location.replace('services.html');
+  location.replace('/services');
   throw new Error('Unavailable product');
 }
 for (const input of deliveryInputs) if (!available.includes(input)) input.closest('.delivery').remove();

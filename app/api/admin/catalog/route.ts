@@ -1,9 +1,8 @@
-import { adminEmail } from "../../../../lib/admin-config";
-import { getChatGPTUser } from "../../../chatgpt-auth";
+import { isAdmin } from "../../../../lib/admin-auth";
 import { getCatalog, saveCatalog } from "../../../../lib/catalog-settings";
 
 async function authorized() {
-  return (await getChatGPTUser())?.email.toLowerCase() === adminEmail();
+  return isAdmin();
 }
 export async function GET() {
   if (!await authorized()) return new Response(null, { status: 403 });

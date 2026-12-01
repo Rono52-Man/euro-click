@@ -41,7 +41,7 @@ body{color:var(--ec-ink);background:linear-gradient(180deg,#fff 0,#f3f9fb 48%,#e
 .site-header .header-actions{gap:10px}.site-header .icon-btn{border:1px solid rgba(255,255,255,.22)!important;border-radius:22px!important;padding:8px 14px!important}
 
 /* Home */
-.hero{min-height:500px!important;background-image:linear-gradient(90deg,rgba(255,255,255,.92),rgba(244,251,252,.82)),url("assets/euro-hero.png")!important;position:relative;overflow:hidden}
+.hero{min-height:500px!important;background-image:linear-gradient(90deg,rgba(255,255,255,.92),rgba(244,251,252,.82)),url("/assets/euro-hero.webp")!important;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;background:linear-gradient(145deg,rgba(7,154,154,.14),rgba(255,198,39,.11));right:-160px;top:-260px}
 .hero-inner{position:relative}.hero .eyebrow{color:var(--ec-teal-dark)}.hero h1{color:var(--ec-navy);letter-spacing:-2.5px}.hero-copy{color:#40566e}
 .search{border:1px solid var(--ec-line)!important;border-radius:18px!important;box-shadow:var(--ec-shadow)!important;padding:7px!important}.search button{background:linear-gradient(180deg,var(--ec-gold),#ffb900)!important;color:var(--ec-navy)!important;border-radius:12px!important;box-shadow:0 4px 0 var(--ec-gold-2)}

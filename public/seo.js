@@ -1,13 +1,16 @@
 (function () {
-  const SITE = "https://euro-click.oved.chatgpt.site";
+  if (document.querySelector("script[data-seo-static]")) return;
+
+  const SITE = (window.EURO_CLICK_SITE_URL || "https://euroclick.co.il").replace(/\/$/, "");
   const BRAND = "Euro Click";
-  const path = location.pathname === "/" ? "/index.html" : location.pathname;
-  const cleanPath = path.replace(/\.html$/, "");
-  const canonical = SITE + (cleanPath === "/index" ? "/" : cleanPath);
+  const path = location.pathname.replace(/\.html$/, "") || "/";
+  const canonicalPath = path === "/index" ? "/" : path;
+  const canonical = SITE + canonicalPath;
   const title = document.title || "Euro Click | שירותים לאזרחים אירופאים";
-  const description = document.querySelector('meta[name="description"]')?.content ||
+  const description =
+    document.querySelector('meta[name="description"]')?.content ||
     "שירותים, מסמכים ותהליכים לאזרחים אירופאים במקום אחד — בצורה פשוטה, ברורה ועם ליווי אנושי.";
-  const image = SITE + "/assets/marriage-hero-v2.png";
+  const image = SITE + "/assets/og-cover.webp";
 
   function meta(selector, attrs) {
     let element = document.head.querySelector(selector);
@@ -25,10 +28,10 @@
     canonicalElement.rel = "canonical";
     document.head.appendChild(canonicalElement);
   }
-  canonicalElement.href = canonical;
+  if (!canonicalElement.href || canonicalElement.href.endsWith(".html")) canonicalElement.href = canonical;
 
-  const privateFlowPages = ["/service-checkout", "/marriage-builder", "/track-order"];
-  const robotsContent = privateFlowPages.includes(cleanPath)
+  const privateFlowPages = ["/service-checkout", "/marriage-builder", "/track-order", "/payment-result"];
+  const robotsContent = privateFlowPages.includes(canonicalPath)
     ? "noindex,nofollow,noarchive"
     : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
   meta('meta[name="robots"]', { name: "robots", content: robotsContent });
@@ -48,22 +51,15 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": SITE + "/#organization",
         name: BRAND,
-        url: SITE,
-        logo: SITE + "/assets/euro-hero.png",
+        alternateName: "יורו קליק",
+        url: SITE + "/",
+        logo: SITE + "/assets/euro-hero.webp",
         email: "info@euroclick.co.il",
         areaServed: ["IL", "PT"],
-        knowsLanguage: ["he", "en", "pt"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": SITE + "/#website",
-        url: SITE,
-        name: BRAND,
-        inLanguage: "he-IL",
-        publisher: { "@id": SITE + "/#organization" }
+        knowsLanguage: ["he", "pt"],
       },
       {
         "@type": "WebPage",
@@ -73,64 +69,45 @@
         description,
         inLanguage: "he-IL",
         isPartOf: { "@id": SITE + "/#website" },
-        about: { "@id": SITE + "/#organization" }
-      }
-    ]
+        about: { "@id": SITE + "/#organization" },
+      },
+    ],
   };
 
+  if (canonicalPath === "/") {
+    schema["@graph"].splice(1, 0, {
+      "@type": "WebSite",
+      "@id": SITE + "/#website",
+      url: SITE + "/",
+      name: BRAND,
+      alternateName: "יורו קליק",
+      inLanguage: "he-IL",
+      publisher: { "@id": SITE + "/#organization" },
+    });
+  }
+
   const heading = document.querySelector("h1")?.textContent?.trim();
-  if (heading && cleanPath !== "/index") {
+  if (heading && canonicalPath !== "/") {
     schema["@graph"].push({
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "עמוד הבית", item: SITE + "/" },
-        { "@type": "ListItem", position: 2, name: heading, item: canonical }
-      ]
+        { "@type": "ListItem", position: 2, name: heading, item: canonical },
+      ],
     });
   }
 
-  if (cleanPath === "/faq") {
-    const questions = Array.from(document.querySelectorAll(".faq-list details")).map((item) => ({
+  const questions = Array.from(document.querySelectorAll(".faq-list details, .seo-faq details, .faq-mini-grid details"))
+    .map((item) => ({
       "@type": "Question",
       name: item.querySelector("summary")?.textContent?.trim(),
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.querySelector("p")?.textContent?.trim()
-      }
-    })).filter((item) => item.name && item.acceptedAnswer.text);
-    if (questions.length) schema["@graph"].push({ "@type": "FAQPage", mainEntity: questions });
-  }
-
-  if (cleanPath === "/information-center") {
-    const articles = Array.from(document.querySelectorAll(".guide-card")).map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      url: new URL(item.querySelector("a")?.getAttribute("href") || "/", SITE).href,
-      name: item.querySelector("h3")?.textContent?.trim()
-    })).filter((item) => item.name);
-    schema["@graph"].push({
-      "@type": "CollectionPage",
-      name: heading || title,
-      description,
-      url: canonical,
-      inLanguage: "he-IL",
-      mainEntity: { "@type": "ItemList", itemListElement: articles }
-    });
-  }
-
-  if (["/marriage-booking", "/apostille-marriage", "/product-portugal-reader"].includes(cleanPath)) {
-    const priceText = document.body.textContent.match(/(?:€\s?\d+|\d+\s?€)/)?.[0] || "";
-    const price = priceText.replace(/[^\d.]/g, "");
-    schema["@graph"].push({
-      "@type": "Service",
-      name: heading || title,
-      description,
-      provider: { "@id": SITE + "/#organization" },
-      areaServed: ["IL", "PT"],
-      availableLanguage: ["he", "pt"],
-      ...(price ? { offers: { "@type": "Offer", price, priceCurrency: "EUR", availability: "https://schema.org/InStock", url: canonical } } : {})
-    });
-  }
+        text: item.querySelector("p")?.textContent?.trim(),
+      },
+    }))
+    .filter((item) => item.name && item.acceptedAnswer.text);
+  if (questions.length) schema["@graph"].push({ "@type": "FAQPage", mainEntity: questions });
 
   const schemaElement = document.createElement("script");
   schemaElement.type = "application/ld+json";

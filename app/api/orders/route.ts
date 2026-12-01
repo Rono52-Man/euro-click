@@ -1,15 +1,13 @@
-import { adminEmail } from "../../../lib/admin-config";
+import { isAdmin } from "../../../lib/admin-auth";
 import {createCheckout,stripeMode,webhookConfigured} from "../../../lib/stripe-checkout";
 import {getCatalog} from "../../../lib/catalog-settings";
 import {resolveServiceExtras,extrasTotal,extrasPriceLabel} from "../../../public/service-extras.mjs";
 import {parsePhoneNumberFromString} from "libphonenumber-js/max";
 import {and,desc,eq} from "drizzle-orm";
-import {headers} from "next/headers";
 import {getDb} from "../../../db";
 import {orders} from "../../../db/schema";
 import {fullAddonLabels,fullAddons,serviceCatalog,variantLabels} from "../../../lib/service-catalog";
-const ADMIN=adminEmail();
-async function admin(){return (await headers()).get('oai-authenticated-user-email')?.toLowerCase()===ADMIN}
+async function admin(){return isAdmin()}
 export async function GET(req:Request){
  const url=new URL(req.url),orderNumber=String(url.searchParams.get('order')||'').trim().toUpperCase(),email=String(url.searchParams.get('email')||'').trim().toLowerCase();
  if(orderNumber&&email){

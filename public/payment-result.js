@@ -33,7 +33,7 @@ function showOrder({ orderNumber, summary, test }) {
   byId('nextStep').textContent = test ? 'אפשר לבדוק את סטטוס הזמנת הבדיקה בעמוד המעקב.'
     : items[0]?.includes('קורא כרטיס') ? 'אפשר לבדוק את סטטוס ההזמנה בעמוד המעקב. לשאלות על האספקה, אפשר לפנות אלינו עם מספר ההזמנה.'
     : 'אפשר לעקוב אחר הטיפול בהזמנה. אם נצטרך פרטים או מסמכים נוספים, ניצור איתכם קשר.';
-  byId('trackOrder').href = '/track-order.html?order=' + encodeURIComponent(orderNumber);
+  byId('trackOrder').href = '/track-order?order=' + encodeURIComponent(orderNumber);
   byId('copyOrder').onclick = async () => {
     const status = byId('copyStatus');
     try {
