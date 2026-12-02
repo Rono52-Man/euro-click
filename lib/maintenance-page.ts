@@ -1,3 +1,4 @@
+import { authScreenCss } from "./auth-screen-css.ts";
 import type { GateDecision } from "./maintenance-gate";
 
 export function underConstructionResponse(request: Request): Response {
@@ -20,42 +21,33 @@ export function constructionHtml(): string {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>האתר בבנייה | יורו קליק</title>
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
   <link rel="icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #fffaf6; color: #091c43; font-family: Heebo, Arial, sans-serif; }
-    main { width: min(34rem, 100%); background: #fff; border: 1px solid rgba(7,29,76,.12); border-radius: 28px; box-shadow: 0 12px 35px rgba(6,30,78,.13); padding: 36px 28px; text-align: center; }
-    .brand { display: flex; gap: 12px; align-items: center; justify-content: center; color: #071d4c; text-decoration: none; }
-    .brand strong { display: block; font-size: 28px; line-height: .9; font-weight: 900; }
-    .brand small { font-size: 9px; letter-spacing: 4px; font-weight: 700; }
-    .mark { position: relative; width: 40px; height: 38px; display: block; transform: rotate(-10deg); }
-    .mark i { position: absolute; width: 29px; height: 10px; border-radius: 2px; right: 1px; transform: skew(-22deg); }
-    .mark i:nth-child(1) { top: 4px; background: #ffc6a3; }
-    .mark i:nth-child(2) { top: 13px; background: #ff9e6f; right: 5px; }
-    .mark i:nth-child(3) { top: 22px; background: #0752a7; right: 9px; }
-    h1 { margin: 28px 0 8px; font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
-    p { margin: 0; font-size: 18px; line-height: 1.6; }
-    .actions { display: grid; gap: 14px; margin-top: 28px; }
-    .preview { display: inline-block; background: #084da8; color: #fff; text-decoration: none; font-weight: 800; border-radius: 999px; padding: 12px 22px; }
-    .admin { color: #5d7280; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .admin:hover { color: #084da8; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>${authScreenCss}</style>
 </head>
 <body>
-  <main>
-    <p class="brand">
-      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span><strong>Euro Click</strong><small>PORTUGAL</small></span>
-    </p>
-    <h1>האתר בבנייה</h1>
-    <p>האתר של יורו קליק נמצא כרגע בבנייה וייפתח בקרוב.</p>
-    <div class="actions">
-      <a class="preview" href="/preview-login">כניסה לתצוגה מקדימה</a>
-      <a class="admin" href="/admin/login">כניסת מנהל</a>
+  <main class="ec-auth" dir="rtl" lang="he">
+    <div class="ec-auth-wrap">
+      <section class="ec-auth-card">
+        <div class="ec-auth-accent" aria-hidden="true"></div>
+        <div class="ec-auth-body">
+          <div class="ec-brand">
+            <span class="ec-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><strong>יורו קליק</strong><small>EURO CLICK</small></span>
+          </div>
+          <p class="ec-kicker">בבנייה</p>
+          <h1>האתר בבנייה</h1>
+          <p class="ec-lede">האתר של יורו קליק נמצא כרגע בבנייה וייפתח בקרוב.</p>
+          <p class="ec-lede">אנחנו מכינים את האתר לקראת ההשקה. תודה על הסבלנות.</p>
+          <div class="ec-actions">
+            <a class="ec-button" href="/preview-login">כניסה לתצוגה מקדימה</a>
+            <a class="ec-quiet" href="/admin/login">כניסת מנהל</a>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 </body>

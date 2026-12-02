@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import type { Metadata } from "next";
 import { previewLoginAvailable } from "../../lib/site-settings";
-import "./preview.css";
+import { AuthScreen } from "../auth-screen";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -19,24 +19,24 @@ export default async function PreviewLogin({
   const invalid = query.error === "invalid";
   const unavailable = !available || query.error === "unconfigured";
   return (
-    <main className="preview-login" dir="rtl" lang="he">
-      <div className="preview-card">
-        <p className="preview-brand">Euro Click</p>
-        <h1>כניסה לתצוגה מקדימה</h1>
-        {unavailable ? (
-          <p className="preview-error">תצוגה מקדימה אינה זמינה כרגע. פנו למנהל האתר.</p>
-        ) : (
-          <form method="post" action="/api/preview/session">
-            <p>הזינו את סיסמת הצפייה. הכניסה מיועדת לצפייה בלבד ואינה פותחת את ניהול האתר.</p>
-            <label>
-              סיסמת צפייה
-              <input name="password" type="password" autoComplete="current-password" required />
-            </label>
-            {invalid ? <p className="preview-error">סיסמת הצפייה שגויה.</p> : null}
-            <button type="submit">כניסה</button>
-          </form>
-        )}
-      </div>
-    </main>
+    <AuthScreen
+      kicker="תצוגה מקדימה"
+      title="כניסה לתצוגה מקדימה"
+      lede={unavailable ? undefined : <p className="ec-lede">הזינו את סיסמת הצפייה. הכניסה מיועדת לצפייה בלבד ואינה פותחת את ניהול האתר.</p>}
+      footer={<a href="/admin/login">כניסת מנהל</a>}
+    >
+      {unavailable ? (
+        <p className="ec-alert" role="status">תצוגה מקדימה אינה זמינה כרגע. פנו למנהל האתר.</p>
+      ) : (
+        <form method="post" action="/api/preview/session">
+          <label>
+            סיסמת צפייה
+            <input name="password" type="password" dir="ltr" autoComplete="current-password" required />
+          </label>
+          {invalid ? <p className="ec-alert" role="alert">סיסמת הצפייה שגויה.</p> : null}
+          <button className="ec-button" type="submit">כניסה לתצוגה המקדימה</button>
+        </form>
+      )}
+    </AuthScreen>
   );
 }

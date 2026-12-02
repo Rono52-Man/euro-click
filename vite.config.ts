@@ -63,6 +63,8 @@ export default defineConfig(async ({ command }) => {
           ...localBindingConfig,
           // Public HTML is uploaded as a static asset. The Worker must run
           // first so the maintenance gate can answer before those files.
+          // `/_next/static` stylesheets are on this binding too. The worker
+          // reads them after the gate check; vinext does not serve them.
           assets: { binding: "ASSETS", run_worker_first: true },
           ...(command === "serve"
             ? {
