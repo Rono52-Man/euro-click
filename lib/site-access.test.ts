@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { addAdminUser, authenticateAdminUser, listAdminDirectory, removeAdminUser, sessionIsActiveAdmin, updateAdminPassword } from "./admin-users.ts";
 import { issueAdminSession, readSession } from "./admin-session.ts";
-import { decideRequest, gateDecision, isMaintenanceExempt } from "./maintenance-gate.ts";
+import { decideRequest, gateDecision, isAppPath, isMaintenanceExempt, staticAssetResponse, withStaticContentType } from "./maintenance-gate.ts";
 import { constructionHtml, underConstructionResponse, withMaintenanceBanner } from "./maintenance-page.ts";
 import { issuePreviewSession, previewSessionCookie, readPreviewSession } from "./preview-session.ts";
 import { checkPreviewPassword, maintenanceEnabled, maintenanceModeFromStored, setMaintenanceMode, setPreviewPassword } from "./site-settings.ts";
@@ -68,7 +68,7 @@ test("additional admins can sign in, and the primary env admin cannot be removed
 });
 
 test("the maintenance gate closes public pages and leaves auth, assets, and webhooks open", async () => {
-  for (const path of ["/admin/login", "/admin/logout", "/api/admin/session", "/preview-login", "/preview-logout", "/api/preview/session", "/favicon.ico", "/assets/euro-hero.webp", "/_next/static/chunk.js", "/styles.css", "/app.js", "/api/stripe/webhook"]) {
+  for (const path of ["/admin/login", "/admin/logout", "/api/admin/session", "/preview-login", "/preview-logout", "/api/preview/session", "/favicon.ico", "/assets/euro-hero.webp", "/_next/static/chunk.js", "/_next/static/css/index.DhgweiT9.css", "/_next/static/chunks/index-Bha4Da9j.js", "/_next/static/media/heebo.woff2", "/build/client/app.css", "/fonts/heebo.woff2", "/styles.css", "/app.js", "/api/stripe/webhook"]) {
     assert.equal(isMaintenanceExempt(path), true, path);
   }
   for (const path of ["/", "/index.html", "/admin", "/api/orders", "/api/admin/site", "/api/admin/admins", "/portugal"]) {
@@ -112,6 +112,32 @@ test("the maintenance gate closes public pages and leaves auth, assets, and webh
   assert.deepEqual(webhook, { block: false, banner: null });
   const asset = await decideRequest(request("/assets/euro-hero.webp"), accessEnv(explodingDb()));
   assert.deepEqual(asset, { block: false, banner: null });
+  for (const path of ["/_next/static/css/index.DhgweiT9.css", "/_next/static/chunks/index.js", "/build/client/app.css", "/fonts/heebo.woff2"]) {
+    assert.deepEqual(await decideRequest(request(path), accessEnv(explodingDb())), { block: false, banner: null }, path);
+    assert.equal(isAppPath(path), false, path);
+  }
+  assert.equal(isAppPath("/admin/login"), true);
+  assert.equal(isAppPath("/admin"), true);
+  assert.equal(isAppPath("/api/orders"), true);
+  assert.equal(isAppPath("/preview-login"), true);
+  assert.equal(isAppPath("/"), false);
+  assert.equal(isAppPath("/styles.css"), false);
+});
+
+test("static assets keep a real content type and html fallbacks are not served as css", async () => {
+  const css = withStaticContentType(new Response("body{}", { status: 200, headers: { "content-type": "text/plain" } }), "/_next/static/css/app.css");
+  assert.equal(css.headers.get("content-type"), "text/css; charset=utf-8");
+  assert.equal(await css.text(), "body{}");
+  const script = withStaticContentType(new Response("export {}", { status: 200, headers: { "content-type": "application/octet-stream" } }), "/_next/static/chunks/app.js");
+  assert.equal(script.headers.get("content-type"), "text/javascript; charset=utf-8");
+  const font = withStaticContentType(new Response("font", { status: 200 }), "/_next/static/media/heebo.woff2");
+  assert.equal(font.headers.get("content-type"), "font/woff2");
+  const image = withStaticContentType(new Response("x", { status: 200, headers: { "content-type": "image/webp" } }), "/assets/euro-hero.webp");
+  assert.equal(image.headers.get("content-type"), "image/webp");
+  const missing = withStaticContentType(new Response("nope", { status: 404, headers: { "content-type": "text/plain" } }), "/missing.css");
+  assert.equal(missing.headers.get("content-type"), "text/plain");
+  const masquerade = staticAssetResponse(new Response("<html></html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }), "/_next/static/css/app.css");
+  assert.equal(masquerade, null);
 });
 
 test("under construction response and preview cookie match the public contract", async () => {
@@ -129,6 +155,12 @@ test("under construction response and preview cookie match the public contract",
   assert.match(html, /כניסה לתצוגה מקדימה/);
   assert.match(html, /href="\/admin\/login"/);
   assert.match(html, /כניסת מנהל/);
+  assert.match(html, /<style>/);
+  assert.match(html, /class="ec-auth"/);
+  assert.match(html, /class="ec-kicker">בבנייה/);
+  assert.match(html, /font-family:Heebo/);
+  assert.match(html, /אנחנו מכינים את האתר לקראת ההשקה/);
+  assert.equal(html.includes("/_next/"), false);
   for (const phrase of ["ChatGPT", "LLM", "בינה מלאכותית", "€", "מחיר"]) assert.equal(html.includes(phrase), false, phrase);
   const head = underConstructionResponse(new Request("https://euroclick.co.il/", { method: "HEAD" }));
   assert.equal(head.status, 503);
@@ -161,7 +193,10 @@ test("pages and migration declare the maintenance and admin controls", () => {
   const migration = readFileSync(new URL("../drizzle/0003_site_settings.sql", import.meta.url), "utf8");
   const tables = readFileSync(new URL("./site-db.ts", import.meta.url), "utf8");
   const preview = readFileSync(new URL("../app/preview-login/page.tsx", import.meta.url), "utf8");
+  const login = readFileSync(new URL("../app/admin/login/page.tsx", import.meta.url), "utf8");
   const controls = readFileSync(new URL("../app/admin/site-controls.tsx", import.meta.url), "utf8");
+  const shell = readFileSync(new URL("../app/admin/shell.css", import.meta.url), "utf8");
+  const worker = readFileSync(new URL("../worker/index.ts", import.meta.url), "utf8");
   const viteConfig = readFileSync(new URL("../vite.config.ts", import.meta.url), "utf8");
   assert.match(migration, /CREATE TABLE IF NOT EXISTS `site_settings`/);
   assert.match(migration, /CREATE TABLE IF NOT EXISTS `admin_users`/);
@@ -169,6 +204,17 @@ test("pages and migration declare the maintenance and admin controls", () => {
   assert.match(tables, /CREATE TABLE IF NOT EXISTS admin_users/);
   assert.match(preview, /סיסמת צפייה/);
   assert.match(preview, /index: false/);
+  assert.match(preview, /href="\/admin\/login"/);
+  assert.match(preview, /כניסת מנהל/);
+  assert.match(login, /כניסה לפאנל הניהול/);
+  assert.match(login, /לתצוגה מקדימה/);
+  assert.match(login, /פאנל ניהול/);
+  assert.match(login, /dir="ltr"/);
+  assert.match(shell, /\.site-mode/);
+  assert.match(shell, /\.admin-directory/);
+  assert.match(shell, /min-height: 44px/);
+  assert.match(worker, /staticAssetResponse/);
+  assert.equal(worker.includes("pathname.startsWith(\"/_next/\")"), false);
   assert.match(controls, /מצב האתר \(בבנייה \/ פתוח לציבור\)/);
   assert.match(controls, /בבנייה — סגור לציבור/);
   assert.match(controls, /פתוח לציבור/);

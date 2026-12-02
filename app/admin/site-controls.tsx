@@ -113,7 +113,7 @@ export default function SiteControls({
           </label>
           <label>
             דוא״ל
-            <input name="email" type="email" autoComplete="off" required />
+            <input name="email" type="email" dir="ltr" autoComplete="off" spellCheck={false} required />
           </label>
           <label>
             סיסמה

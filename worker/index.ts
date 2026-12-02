@@ -1,25 +1,21 @@
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
-import { decideRequest, isMaintenanceExempt, type GateDecision } from "../lib/maintenance-gate";
+import { decideRequest, isAppPath, isMaintenanceExempt, isStaticAsset, staticAssetResponse, type GateDecision } from "../lib/maintenance-gate";
 import { underConstructionResponse, withMaintenanceBanner } from "../lib/maintenance-page";
 import { routeCleanHtml } from "../lib/public-html-routes";
 
-function isAppPath(pathname: string): boolean {
-  return pathname === "/admin" || pathname.startsWith("/admin/")
-    || pathname.startsWith("/api/")
-    || pathname === "/preview-login" || pathname.startsWith("/preview-login/")
-    || pathname === "/preview-logout" || pathname.startsWith("/preview-logout/")
-    || pathname.startsWith("/_next/");
-}
-
 // Public HTML is an asset. Serve it from the binding so `/` stays the
 // homepage, and so a preview or admin banner can be added to the file.
+// vinext's CSS and JS live under `/_next/static` on the same binding.
+// They are not app routes, and the vinext handler does not serve them.
 async function fetchPublicAsset(request: Request, env: Cloudflare.Env): Promise<Response | null> {
-  if (!env.ASSETS || isAppPath(new URL(request.url).pathname)) return null;
+  const pathname = new URL(request.url).pathname;
+  if (!env.ASSETS || isAppPath(pathname)) return null;
   try {
     const asset = await env.ASSETS.fetch(request);
     if (asset.status === 404) return null;
+    if (isStaticAsset(pathname)) return staticAssetResponse(asset, pathname);
     return asset;
   } catch {
     return null;
